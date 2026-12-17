@@ -1,0 +1,413 @@
+:root{--night:#100f27;--night2:#171633;--panel:#201e42;--panel2:#27244d;--line:#3b3765;--cream:#fff5cc;--muted:#a5a0ca;--mint:#baf58c;--pink:#ff8fc6;--yellow:#ffd86a;--cyan:#7de8e0;--orange:#ffab76;--mono:"DM Mono",monospace;--pixel:"Press Start 2P",monospace;--terminal:"VT323",monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);background:var(--night);font-family:var(--mono);font-size:12px;-webkit-font-smoothing:none;overflow-x:hidden}button,input,select{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.hidden{display:none!important}.landing{position:relative;min-height:760px;height:100svh;max-height:1080px;overflow:hidden;background:radial-gradient(ellipse at 73% 46%,#33276555 0,transparent 36%),radial-gradient(ellipse at 23% 93%,#5327443b 0,transparent 42%),linear-gradient(135deg,#100f27,#15122f 55%,#12132a)}.star-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}.landing-scanlines,.world-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#05051514 4px);z-index:1;opacity:.45}.landing-header{height:76px;position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(24px,6vw,100px);border-bottom:1px solid #ffffff12}.pixel-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream);font:11px var(--pixel);letter-spacing:-.6px}.brand-accent{color:var(--mint)}.pixel-brand-icon{position:relative;width:24px;height:24px;display:inline-block}.pixel-brand-icon i{position:absolute;width:8px;height:8px;background:var(--mint);box-shadow:0 0 14px #baf58c55}.pixel-brand-icon i:nth-child(1){left:8px;top:0}.pixel-brand-icon i:nth-child(2){left:0;top:8px;background:var(--pink)}.pixel-brand-icon i:nth-child(3){right:0;top:8px;background:var(--cyan)}.pixel-brand-icon i:nth-child(4){left:8px;bottom:0;background:var(--yellow)}.landing-header-right{display:flex;align-items:center;gap:26px}.world-status{color:#9690bf;font-size:9px;letter-spacing:1px}.world-status i,.online-chip i,.hero-bottomline i{display:inline-block;width:6px;height:6px;background:var(--mint);box-shadow:0 0 9px var(--mint);border-radius:50%;margin-right:8px;animation:signal 1.6s steps(2) infinite}.sound-toggle{height:31px;border:1px solid #514d7a;background:#191735;color:#c4bfdc;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:.6px;cursor:pointer;transition:.2s}.sound-toggle:hover{border-color:var(--mint);color:var(--mint)}.speaker-icon{font-size:13px;color:var(--mint)}.sound-toggle[aria-pressed=false] .speaker-icon{color:#77728f}.landing-hero{position:relative;z-index:2;max-width:1240px;height:calc(100% - 76px);margin:auto;padding:0 30px;display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:4%;padding-bottom:30px}.hero-copy{padding:0 0 20px 16px;position:relative;z-index:2}.pixel-label{font:8px var(--pixel);line-height:1.8;letter-spacing:.2px;color:#aaa5ce;display:flex;align-items:center;gap:9px}.pixel-label-star{font:15px var(--mono);color:var(--pink);text-shadow:0 0 10px #ff8fc6}.hero-copy h1{font:clamp(42px,6vw,76px)/1.27 var(--pixel);letter-spacing:-4px;margin:32px 0 21px;color:#fff4d2;text-shadow:4px 4px 0 #71468c,8px 8px 0 #211a49;animation:title-in .65s steps(5) both}.hero-copy h1 span{color:var(--mint);text-shadow:4px 4px 0 #356252,8px 8px 0 #211a49}.hero-description{max-width:445px;color:#b3aecf;font:15px/1.8 var(--terminal);letter-spacing:.25px;margin:0 0 28px}.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.start-button{height:57px;min-width:237px;padding:0 16px;border:0;background:var(--mint);color:#15142d;box-shadow:0 5px 0 #5a9c64,0 0 26px #baf58c22;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font:9px var(--pixel);transition:transform .12s,box-shadow .12s;position:relative}.start-button:before,.start-button:after{content:"";position:absolute;width:6px;height:6px;background:#191634}.start-button:before{top:0;left:0}.start-button:after{right:0;bottom:0}.start-button:hover{transform:translateY(-3px);box-shadow:0 8px 0 #5a9c64,0 0 40px #baf58c55}.start-button:active{transform:translateY(3px);box-shadow:0 2px 0 #5a9c64}.start-glyph{color:#6e66b1;font-size:12px;animation:playblink 1.1s steps(2) infinite}.button-arrow{font:17px var(--mono)}.start-hint{font:8px var(--pixel);color:#817ba6;line-height:2}.start-hint kbd{font:8px var(--pixel);padding:7px 5px;border:1px solid #48436f;color:#ded7f4;background:#1a1838}.blink-cursor{color:var(--mint);animation:signal .7s steps(2) infinite}.hero-proof{display:flex;gap:11px;align-items:center;margin-top:29px;color:#8883ac;font:11px var(--terminal);letter-spacing:.35px}.pixel-hearts{color:var(--pink);font:9px var(--pixel);letter-spacing:2px;text-shadow:0 0 12px #ff8fc655}.hero-world{position:relative;justify-self:center;width:min(100%,492px);aspect-ratio:1/1.03;border:1px solid #7b68aa66;background:radial-gradient(ellipse at center,#30295e99,transparent 65%),#17153180;box-shadow:0 0 0 5px #211e4733,0 0 50px #976ef426,inset 0 0 70px #7762cc0d;display:grid;place-items:center;animation:world-float 5s ease-in-out infinite}.hero-world:before,.hero-world:after{content:"";position:absolute;inset:13px;border:1px solid #9184c21f;pointer-events:none}.hero-world:after{inset:25px;border-color:#9184c214}.world-frame-corner{position:absolute;width:13px;height:13px;border-color:var(--mint);border-style:solid;z-index:2}.corner-tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.corner-tr{right:-1px;top:-1px;border-width:2px 2px 0 0}.corner-bl{left:-1px;bottom:-1px;border-width:0 0 2px 2px}.corner-br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}.world-screen-top{position:absolute;left:21px;right:21px;top:18px;display:flex;justify-content:space-between;font:7px var(--pixel);letter-spacing:.1px;color:#938eb4;z-index:2}.screen-live{color:var(--mint)}.screen-live i{display:inline-block;width:5px;height:5px;background:var(--mint);margin-right:5px;box-shadow:0 0 7px var(--mint)}#world-canvas{width:min(83%,384px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 10px 28px #b88eff28);z-index:1}.world-coordinate{position:absolute;z-index:2;color:#76719e;font:7px var(--pixel)}.coord-one{left:23px;top:75px;writing-mode:vertical-rl}.coord-two{right:19px;top:85px;writing-mode:vertical-rl}.world-caption{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;border-top:1px solid #7971a344;padding-top:12px;display:flex;align-items:center;gap:10px}.caption-pin{width:8px;height:8px;background:var(--mint);box-shadow:0 0 10px #baf58c88}.world-caption b,.world-caption small{display:block}.world-caption b{font:7px var(--pixel);color:var(--mint);margin-bottom:6px}.world-caption small{font:12px var(--terminal);color:#aaa5ca}.caption-arrow{margin-left:auto;color:var(--pink);font:17px var(--mono)}.orbit-label{position:absolute;padding:5px 7px;color:#bdb7db;background:#211e46;border:1px solid #625b89;font:6px var(--pixel);z-index:2;box-shadow:2px 2px 0 #0d0c20}.orbit-label-a{top:26%;right:14%;transform:rotate(5deg)}.orbit-label-b{top:50%;left:5%;transform:rotate(-6deg);color:#ffd0e9;border-color:#995e9c}.orbit-label-c{right:11%;bottom:29%;color:#c1f7a4;border-color:#577f62}.hero-bottomline{position:absolute;bottom:20px;left:46px;right:46px;border-top:1px solid #ffffff19;padding-top:12px;display:flex;justify-content:space-between;color:#6d688f;font:7px var(--pixel);letter-spacing:.2px}.hero-bottomline b{font:12px var(--mono);color:var(--mint);margin-left:7px}.hero-bottomline i{width:5px;height:5px;margin-right:6px}.mission-section{position:relative;overflow:hidden;background:#f2e9cf;color:#22213d;padding:92px clamp(22px,7vw,100px) 0;background-image:linear-gradient(#3c31510b 1px,transparent 1px),linear-gradient(90deg,#3c31510b 1px,transparent 1px);background-size:28px 28px}.mission-section:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f2e9cf 3%,#f2e9cfcf 50%,#f2e9cf 98%);pointer-events:none}.mission-inner{max-width:1080px;margin:auto;position:relative;z-index:1}.mission-heading{text-align:center;max-width:560px;margin:0 auto 42px}.mission-heading .pixel-label{justify-content:center;color:#787292}.mission-heading h2{font:clamp(24px,4vw,37px)/1.55 var(--pixel);letter-spacing:-1.2px;margin:19px 0;color:#262242}.mission-heading h2 span{color:#7866c6}.mission-heading p{color:#67647c;font:16px/1.65 var(--terminal);letter-spacing:.2px;margin:auto;max-width:495px}.mission-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.mission-card{min-height:220px;position:relative;padding:18px 18px 15px;border:2px solid #302a53;background:#fff8e4;box-shadow:4px 5px 0 #322d50;transition:transform .17s,box-shadow .17s;overflow:hidden}.mission-card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 #322d50}.mission-card-top{display:flex;align-items:center;justify-content:space-between;color:#8b84a2;font:8px var(--pixel)}.mini-sprite{width:33px;height:33px;display:grid;place-items:center;font:18px var(--mono);border:2px solid #312c51;background:#e6e0ff;color:#7866c6;box-shadow:2px 2px 0 #b7aecf}.sprite-coin{background:#fff0bd;color:#c18421}.sprite-star{background:#ffe1ee;color:#d05c92}.mission-card h3{font:8px/1.8 var(--pixel);color:#322c52;margin:18px 0 9px}.mission-card p{font:14px/1.45 var(--terminal);color:#747087;margin:0;max-width:270px}.pixel-progress{display:flex;gap:3px;margin-top:15px}.pixel-progress i{height:5px;flex:1;background:#d4d0df}.pixel-progress i:nth-child(-n+5){background:#8ad06f}.tiny-bars{height:25px;display:flex;align-items:flex-end;gap:5px;margin-top:10px}.tiny-bars i{width:8px;background:#e2bd52;height:45%}.tiny-bars i:nth-child(2n){height:75%;background:#c8a5ec}.tiny-bars i:nth-child(3n){height:100%;background:#89c8c5}.pixel-path{display:flex;gap:7px;margin-top:17px;align-items:center}.pixel-path i{width:9px;height:9px;background:#dd8bb0;box-shadow:2px 2px 0 #8f5275}.pixel-path i:nth-child(2n){transform:translateY(-6px);background:#8174c8}.mission-callout{margin:24px auto 0;padding:14px 17px;max-width:840px;border:1px dashed #9c92a6;background:#ebe3ce;display:flex;align-items:center;gap:12px}.callout-icon{width:21px;height:21px;display:grid;place-items:center;background:#edac68;color:#2d2440;font:700 12px var(--pixel);flex:none}.mission-callout b,.mission-callout small{display:block}.mission-callout b{font:7px var(--pixel);color:#5d5273;margin-bottom:6px}.mission-callout small{font:12px var(--terminal);color:#777187}.callout-stars{margin-left:auto;color:#b986d6;font:12px var(--pixel)}.mission-enter{display:flex;align-items:center;justify-content:center;gap:25px;padding:37px 0 53px;color:#79738f;font:8px var(--pixel)}.enter-secondary{border:0;background:#282345;color:#c4f49b;padding:14px 16px;font:7px var(--pixel);box-shadow:3px 3px 0 #8b7ab0;cursor:pointer;transition:.15s}.enter-secondary:hover{transform:translateY(-2px);box-shadow:3px 5px 0 #8b7ab0}.enter-secondary span{margin-left:10px}.landing-footer{position:relative;z-index:1;border-top:1px solid #28234235;min-height:65px;display:flex;justify-content:space-between;align-items:center;color:#8c879b;font:7px var(--pixel);max-width:1200px;margin:auto}.small-brand{font-size:8px}.small-brand .pixel-brand-icon{transform:scale(.75)}
+
+.game-app{position:relative;min-height:100vh;background:#17152f;isolation:isolate;overflow:hidden}.game-app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#191631 0,#211b42 44%,#17152f 65%);opacity:.92}.game-skyline{position:absolute;z-index:-1;top:65px;left:260px;right:0;height:130px;opacity:.14;display:flex;align-items:flex-end;gap:8px;pointer-events:none}.game-skyline span{flex:1;background:#68589c;height:50%;clip-path:polygon(0 10%,35% 10%,35% 0,65% 0,65% 10%,100% 10%,100% 100%,0 100%)}.game-skyline span:nth-child(2n){height:80%}.game-skyline span:nth-child(3n){height:63%}.game-sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:244px;background:#111027;border-right:1px solid #38335f;padding:20px 16px 13px;display:flex;flex-direction:column}.dashboard-brand{font-size:9px;padding:1px 7px 18px;border-bottom:1px solid #302d50}.dashboard-brand .pixel-brand-icon{transform:scale(.8)}.player-card{display:flex;align-items:center;gap:10px;padding:18px 6px 13px}.player-avatar{width:34px;height:34px;position:relative;display:grid;place-items:center;background:#e6aa94;border:2px solid #ffd2a8;color:#3d2754;font:14px var(--pixel);box-shadow:2px 2px #603e69}.player-avatar i{position:absolute;right:-7px;top:-8px;color:var(--yellow);font:11px var(--mono);font-style:normal;text-shadow:1px 1px #49305c}.player-card>div:nth-child(2){display:grid;gap:5px}.player-card small{font:6px var(--pixel);color:#8580a8}.player-card strong{font:10px var(--pixel);color:#f6edcf}.player-menu{margin-left:auto;color:#938dac;letter-spacing:2px}.level-track{padding:0 7px 17px;border-bottom:1px solid #302d50}.level-track>div:first-child{display:flex;justify-content:space-between;font:6px var(--pixel);color:#a7a0c4}.level-track>div:first-child span:last-child{color:#817a9f}.xp-bar{height:5px;background:#373353;margin-top:8px;box-shadow:inset 0 1px #0d0b22}.xp-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#9a76ef,#d894e5);box-shadow:0 0 8px #b886f366;transition:width .35s}.nav-label{font:7px var(--pixel);color:#706b8e;margin:19px 7px 9px}.game-nav{display:grid;gap:4px}.game-nav-item{height:40px;border:1px solid transparent;background:transparent;color:#aaa5c5;display:flex;align-items:center;gap:10px;padding:0 9px;text-align:left;font:8px var(--pixel);cursor:pointer;transition:.15s;position:relative}.game-nav-item:hover{background:#201e40;color:#fff5cf}.game-nav-item.active{background:#2b2850;border-color:#605885;color:var(--mint);box-shadow:inset 3px 0 var(--mint),2px 2px 0 #0b0a20}.nav-pixel{font:16px var(--mono);width:19px;text-align:center;color:#aaa1d5}.game-nav-item.active .nav-pixel{color:var(--mint)}.game-nav-item b{margin-left:auto;font:12px var(--mono);color:#9da985}.game-nav-item em{margin-left:auto;font:7px var(--pixel);font-style:normal;color:#9088b2}.game-nav-item>i{width:5px;height:5px;border-radius:50%;background:var(--pink);margin-left:auto;box-shadow:0 0 6px #ff8fc6}.quest-mini{margin-top:auto;border:1px solid #514775;background:linear-gradient(135deg,#29264c,#201d3e);padding:12px 11px 8px;position:relative;box-shadow:3px 3px 0 #0d0c20}.quest-mini:after{content:"";position:absolute;right:8px;top:31px;width:23px;height:23px;border:1px solid #9f7cce;border-radius:50%;opacity:.6;box-shadow:0 0 0 4px #9f7cce14,0 0 0 8px #9f7cce0a}.quest-mini-top{display:flex;justify-content:space-between;color:#a29abb;font:6px var(--pixel)}.quest-flame{font-size:13px;color:var(--pink)}.quest-mini>strong{display:block;font:7px/2 var(--pixel);margin:12px 0;color:#e9e1c7}.quest-mini-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #474164;padding-top:7px;color:#baf58c;font:6px var(--pixel)}.quest-mini-bottom button{border:0;background:#3d365e;color:var(--mint);width:19px;height:19px;cursor:pointer}.sidebar-sound{margin-top:12px;justify-content:flex-start;height:34px;background:#191733;border-color:#302d50}.sound-switch{width:22px;height:11px;margin-left:auto;border:1px solid #666085;background:#302c4c;position:relative}.sound-switch i{position:absolute;left:11px;top:1px;width:7px;height:7px;background:var(--mint);transition:.2s}.sidebar-sound[aria-pressed=false] .sound-switch i{left:2px;background:#918ca8}.sidebar-version{padding:11px 5px 0;color:#5f5b79;font:5px var(--pixel);letter-spacing:.3px}.sidebar-version span{color:#b98de2}.game-main{margin-left:244px;min-height:100vh}.game-topbar{height:53px;position:sticky;top:0;z-index:4;background:#17152feb;border-bottom:1px solid #38345e;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.1vw,48px);backdrop-filter:blur(10px)}.world-breadcrumb{display:flex;gap:10px;align-items:center;font:7px var(--pixel);color:#7f7a9f}.world-breadcrumb b{color:#4c476d}.world-breadcrumb strong{color:#c5f298;font-weight:400}.topbar-game-actions{display:flex;align-items:center;gap:11px}.pixel-search{height:29px;width:178px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid #454066;background:#211f40;color:#9892b1}.pixel-search>span{font:19px var(--terminal)}.pixel-search input{width:100%;border:0;outline:0;background:transparent;color:#efe7ca;font:8px var(--pixel)}.pixel-search input::placeholder{color:#77728e;font:7px var(--pixel)}.game-icon-btn{width:29px;height:29px;border:1px solid #454066;background:#211f40;color:var(--mint);cursor:pointer}.online-chip{border:1px solid #444a5c;padding:7px 8px;color:#aab594;font:6px var(--pixel)}.online-chip i{width:5px;height:5px;margin:0 5px 0 0}.game-content{max-width:1500px;padding:24px clamp(18px,3.1vw,48px) 17px;margin:auto}.game-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}.level-kicker{font:7px var(--pixel);color:#928aaf}.kicker-star{color:var(--yellow);font:13px var(--mono);margin-right:5px}.kicker-slash{padding:0 7px;color:#554f76}.game-welcome h1{font:clamp(20px,2.25vw,29px)/1.6 var(--pixel);letter-spacing:-.8px;margin:13px 0 6px;color:#fff3ce;text-shadow:2px 2px #4c3b70}.game-welcome h1 span{color:var(--mint);font-size:.77em}.game-welcome p{font:15px var(--terminal);letter-spacing:.2px;color:#a9a2c2;margin:0}.pixel-button{min-height:39px;padding:0 13px;border:1px solid #9ed17d;background:var(--mint);color:#201b3e;box-shadow:3px 3px 0 #596446;font:7px var(--pixel);cursor:pointer;transition:transform .12s,box-shadow .12s;white-space:nowrap}.pixel-button:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 #596446}.pixel-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #596446}.add-button span{font:14px var(--mono);vertical-align:-1px;margin-right:4px}.demo-banner{min-height:39px;display:flex;align-items:center;gap:10px;border:1px dashed #8e7b58;background:#342947;color:#c3b28f;padding:6px 10px;margin-bottom:12px}.banner-spark{color:var(--yellow);font-size:13px}.demo-banner b,.demo-banner small{display:block}.demo-banner b{font:6px var(--pixel);color:#ffe39a;margin-bottom:4px}.demo-banner small{font:12px var(--terminal);color:#b9aec1}.demo-banner button{margin-left:auto;color:#b5a7bb;border:0;background:none;font:17px var(--mono);cursor:pointer}.hud-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.hud-card{height:133px;position:relative;overflow:hidden;border:1px solid #4b456f;background:linear-gradient(135deg,#252348,#1f1d3f);box-shadow:3px 4px 0 #0c0b1d;padding:12px 13px}.hud-card:before,.hud-card:after{content:"";position:absolute;width:7px;height:7px;background:#7d709c;opacity:.75}.hud-card:before{left:0;top:0}.hud-card:after{right:0;bottom:0}.monthly-card{background:linear-gradient(120deg,#2c3150,#212142 70%,#38264d);border-color:#66617a}.monthly-card:after{background:var(--mint)}.hud-card-label{display:flex;align-items:center;gap:7px;color:#aaa4c2;font:6px var(--pixel);position:relative;z-index:1}.hud-pixel-icon{width:19px;height:19px;border:1px solid #7aa96e;background:#324654;color:var(--mint);display:grid;place-items:center;font:10px var(--pixel);box-shadow:2px 2px #17152d}.purple-icon{color:#d1a0ff;border-color:#8767a4;background:#45335b}.coral-icon{color:#ffab8d;border-color:#a96676;background:#53384d}.hud-card-code{margin-left:auto;color:#777292;font-size:5px}.hud-value{position:relative;z-index:1;display:flex;align-items:baseline;margin-top:9px;gap:4px}.hud-value small{font:12px var(--pixel);color:var(--mint)}.hud-value strong{font:clamp(19px,2.4vw,29px) var(--pixel);letter-spacing:-1px;color:#fff1c9;text-shadow:2px 2px #5e4669}.projection-card .hud-value small{color:#d4a4ff}.portal-card .hud-value small{color:#ffb28c}.hud-card-footer{position:absolute;z-index:1;bottom:10px;left:13px;right:13px;display:flex;align-items:center;gap:7px}.stat-up{width:15px;height:15px;background:#3e594e;color:var(--mint);display:grid;place-items:center;font-size:9px}.hud-card-footer b{display:block;color:#ded9c7;font:6px var(--pixel)}.hud-card-footer small{display:block;color:#8984a3;font:12px var(--terminal);margin-top:3px}.month-caption{margin-left:auto;color:#77718f;font:5px var(--pixel)}.coin-pixel{position:absolute;z-index:0;display:grid;place-items:center;right:20px;width:17px;height:17px;background:#d2a94e;color:#594579;border:2px solid #f2d482;box-shadow:2px 2px #493960;font:9px var(--pixel);animation:coin-float 2s steps(3) infinite}.coin-pixel-one{top:48px}.coin-pixel-two{right:47px;top:61px;width:10px;height:10px;background:#c184d8;border-color:#e5b9fb;animation-delay:.7s}.monthly-ground{position:absolute;bottom:0;right:0;width:34%;height:4px;background:repeating-linear-gradient(90deg,#8dd077 0 8px,#607d68 8px 11px)}.projection-note{font:12px var(--terminal);color:#a49db9}.bar-spark{height:17px;display:flex;align-items:flex-end;gap:2px}.bar-spark i{width:4px;height:45%;background:#9d7adb}.bar-spark i:nth-child(2n){height:80%;background:#cc8fe4}.bar-spark i:nth-child(3n){height:100%;background:#75c9c0}.projection-star{position:absolute;right:16px;top:49px;color:#d2a2fb;font-size:17px;animation:twinkle 1.4s steps(2) infinite}.portal-number{display:flex;align-items:baseline;gap:9px;margin:9px 0 0 2px}.portal-number strong{font:27px var(--pixel);color:#ffcbac;text-shadow:2px 2px #774966}.portal-number small{font:13px var(--terminal);color:#a8a0bb}.portal-dots{display:flex;gap:4px}.portal-dots i{width:7px;height:7px;background:#ffad8c;box-shadow:1px 1px #623d67}.portal-dots i:nth-child(n+4){background:#4d4969;box-shadow:none}.pixel-text-button{border:0;background:transparent;color:#c6a5e7;font:6px var(--pixel);cursor:pointer;padding:4px}.pixel-text-button:hover{color:var(--mint)}.pixel-text-button b{margin-left:5px;color:var(--mint);font:12px var(--mono)}.portal-card .hud-card-footer{justify-content:space-between}.play-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.82fr);gap:11px;margin-top:12px;align-items:start}.pixel-panel{border:1px solid #484268;background:#201e3e;box-shadow:3px 4px 0 #0d0b20;position:relative}.pixel-panel:before,.pixel-panel:after{content:"";position:absolute;width:6px;height:6px;background:#81749b}.pixel-panel:before{top:0;left:0}.pixel-panel:after{right:0;bottom:0}.planets-panel{min-height:409px;padding:13px 13px 0}.pixel-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid #3b3759}.panel-kicker{font:5px var(--pixel);letter-spacing:.3px;color:#8f89aa}.pixel-panel-head h2{font:10px var(--pixel);letter-spacing:-.2px;margin:8px 0 0;color:#f2e9cd}.pixel-panel-head h2 span{font:6px var(--pixel);color:#9a91b6;border:1px solid #4b456a;padding:4px 5px;margin-left:5px;vertical-align:2px}.inventory-controls{display:flex;align-items:center;gap:8px}.pixel-select{height:24px;display:flex;align-items:center;border:1px solid #464162;padding:0 6px;color:#aca4c1}.pixel-select span{font:14px var(--mono)}.pixel-select select{appearance:none;max-width:108px;border:0;outline:0;background:transparent;color:#c4bdd5;font:5px var(--pixel);padding:0 3px;cursor:pointer}.pixel-select option{background:#211f40}.inventory-controls>.pixel-text-button{font-size:5px;white-space:nowrap}.planet-list{display:grid}.planet-row{min-height:52px;display:grid;grid-template-columns:minmax(115px,1.25fr) minmax(68px,.73fr) minmax(84px,.85fr) 73px 18px;gap:5px;align-items:center;border-bottom:1px solid #353251;transition:background .13s}.planet-row:hover{background:#292649}.planet-cell{display:flex;align-items:center;gap:8px;min-width:0}.planet-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border:1px solid #74668f;box-shadow:2px 2px 0 #111027;font:12px var(--pixel);position:relative}.planet-icon:after{content:"";position:absolute;right:-3px;top:-3px;width:5px;height:5px;background:#fff1a3;box-shadow:0 0 6px #ffe98c}.planet-name{display:grid;gap:4px;min-width:0}.planet-name strong{font:6px var(--pixel);color:#f5edda;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.planet-name small{font:11px var(--terminal);color:#9e98b5;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.planet-zone{font:5px var(--pixel);color:#a29bb9;white-space:nowrap}.planet-billing{display:grid;justify-items:start;gap:4px}.planet-price{font:7px var(--pixel);color:#eae1c9;white-space:nowrap}.planet-price small{font:10px var(--terminal);color:#9992ad}.planet-status{font:5px var(--pixel);color:#baf58c;background:#374653;padding:4px 5px;white-space:nowrap}.planet-status.manual{color:#dcc3ff;background:#493b5b}.planet-status.unknown{color:#d8ca93;background:#4d493a}.planet-date{font:10px var(--terminal);color:#c4bcd0;white-space:nowrap}.row-more{width:18px;height:23px;border:0;background:transparent;color:#968fac;cursor:pointer;font:14px var(--mono)}.row-more:hover{color:var(--pink)}.inventory-foot{min-height:37px;display:flex;justify-content:space-between;align-items:center;color:#79738f;font:5px var(--pixel);gap:7px}.inventory-foot>span:first-child i{width:5px;height:5px;background:var(--mint);display:inline-block;margin-right:5px}.inventory-foot kbd{padding:3px;border:1px solid #50496e;color:#baf58c;font:6px var(--pixel)}.game-right-column{display:grid;gap:10px}.portal-panel{padding:12px 12px 0}.compact-head{align-items:center;padding-bottom:9px}.compact-head h2{font-size:8px}.pixel-icon-button{width:23px;height:23px;border:1px solid #4b4669;background:#2b284b;color:#c9ef9e;cursor:pointer}.portal-list{display:grid}.portal-item{min-height:48px;display:grid;grid-template-columns:31px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid #373351}.portal-date{height:32px;display:grid;place-content:center;text-align:center;border:1px solid #575075;background:#292647;box-shadow:2px 2px #13112c}.portal-date small{font:5px var(--pixel);color:#c597df}.portal-date strong{font:10px var(--pixel);color:#f6ebcf;margin-top:4px}.portal-info{display:grid;gap:4px}.portal-info strong{font:6px var(--pixel);color:#e8e1cf}.portal-info small{font:10px var(--terminal);color:#9c96b3}.portal-cost{font:6px var(--pixel);color:#d6c6a4}.portal-calendar{width:100%;height:36px;border:0;background:transparent;display:flex;align-items:center;gap:7px;color:#cbb0eb;font:5px var(--pixel);cursor:pointer}.portal-calendar>span{font:12px var(--mono);color:#baf58c}.portal-calendar b{margin-left:auto;color:var(--mint);font:12px var(--mono)}.quest-card{position:relative;overflow:hidden;min-height:155px;border:1px solid #5c4f78;background:linear-gradient(120deg,#473250,#34284d 68%,#263850);padding:11px 12px;box-shadow:3px 4px 0 #0d0b20}.quest-bg-moon{position:absolute;width:82px;height:82px;right:-16px;top:25px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#d5c2ef,#9e88c0 50%,#6e5b92 52%,transparent 54%);opacity:.54;box-shadow:0 0 0 8px #cab3eb0c,0 0 0 18px #cab3eb08}.quest-bg-moon:before,.quest-bg-moon:after{content:"";position:absolute;border-radius:50%;background:#685984;width:10px;height:7px;top:27px;left:18px;box-shadow:23px 22px #76648c,-5px 37px #78648e}.quest-bg-moon:after{background:#463850;width:4px;height:4px;top:15px;left:45px}.quest-card-top{display:flex;align-items:center;gap:7px;position:relative;color:#c1a7dc;font:5px var(--pixel)}.quest-icon{color:#ffe17d;font-size:13px}.quest-card-stars{margin-left:auto;color:#ead1ff}.quest-title{position:relative;font:8px/1.8 var(--pixel);color:#fff0bc;margin:12px 0 6px;text-shadow:2px 2px #794e76}.quest-card p{position:relative;max-width:230px;font:12px/1.45 var(--terminal);color:#c4b4cd;margin:0}.quest-card p strong{color:#fff0c2}.quest-bottom{position:relative;display:flex;justify-content:space-between;margin-top:9px;color:#a68eaa;font:5px var(--pixel)}.quest-pixel-heart{color:var(--pink);font-size:10px}.achievement-card{min-height:48px;display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid #464064;background:#201e3e;box-shadow:2px 3px #0d0b20}.achievement-badge{width:29px;height:29px;display:grid;place-items:center;background:#443850;border:1px solid #9a75a3;color:#ffdb7c;font:17px var(--mono);clip-path:polygon(50% 0,62% 12%,82% 5%,88% 27%,100% 40%,89% 55%,94% 78%,70% 80%,50% 100%,35% 83%,10% 88%,12% 64%,0 48%,13% 31%,10% 10%,37% 15%)}.achievement-card>div:nth-child(2){display:grid;gap:4px}.achievement-card>div:nth-child(2)>span{font:5px var(--pixel);color:#968eae}.achievement-card strong{font:6px var(--pixel);color:#e7dfc9}.achievement-card strong b{color:var(--mint)}.achievement-card small{font:10px var(--terminal);color:#9b95b0}.achievement-arrow{margin-left:auto;color:#baf58c;font:20px var(--terminal)}.game-footer{display:flex;justify-content:space-between;padding:16px 2px 4px;color:#696482;font:5px var(--pixel);letter-spacing:.2px}.game-footer b{color:#d08dbb;margin:0 4px}.game-footer span:last-child i{display:inline-block;width:5px;height:5px;background:var(--mint);margin-right:5px}.empty-state{height:200px;display:grid;place-content:center;text-align:center;justify-items:center;gap:8px;color:#9b93b1}.empty-sprite{color:#c391eb;font:30px var(--terminal)}.empty-state strong{font:7px var(--pixel);color:#eee4c8}.empty-state>span:last-child{font:12px var(--terminal)}
+
+.pixel-dialog{width:min(480px,calc(100% - 24px));max-height:93vh;overflow:auto;padding:0;border:2px solid #81709d;background:#201e40;color:#f4ebd0;box-shadow:5px 6px 0 #080718,0 0 60px #0b0926a8}.pixel-dialog::backdrop{background:#0c0b1cc9;backdrop-filter:blur(3px)}.pixel-dialog form{padding:20px}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start}.dialog-head h2{margin:10px 0 0;font:11px var(--pixel);color:var(--mint)}.dialog-close{width:25px;height:25px;border:1px solid #635b7f;background:#302b50;color:#e4d9bd;font:16px var(--mono);cursor:pointer}.dialog-copy{font:13px var(--terminal);color:#aaa3c0;margin:12px 0 18px}.form-field{display:grid;gap:7px;margin:0 0 12px;color:#b6afca;font:6px var(--pixel)}.form-field input,.form-field select{height:37px;width:100%;padding:0 9px;border:1px solid #4d486c;background:#171632;color:#f4ebd0;font:11px var(--terminal);outline:none}.form-field input:focus,.form-field select:focus{border-color:var(--mint);box-shadow:0 0 0 2px #baf58c25}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dialog-actions{border-top:1px solid #413c5d;margin-top:4px;padding-top:14px;display:flex;justify-content:flex-end;gap:10px}.pixel-cancel{border:1px solid #534c70;background:#282546;color:#b3acc5;padding:0 13px;font:6px var(--pixel);cursor:pointer}.dialog-actions .pixel-button{min-height:36px}.toast{position:fixed;z-index:20;bottom:20px;right:20px;padding:13px 15px;border:1px solid #baf58c;background:#211f42;color:#eaf4d3;box-shadow:4px 4px #0c0a20;font:7px var(--pixel);max-width:calc(100vw - 40px);animation:toast-in .2s steps(4)}@keyframes toast-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}@keyframes signal{50%{opacity:.35}}@keyframes twinkle{50%{opacity:.3;transform:scale(.7)}}@keyframes coin-float{50%{transform:translateY(-5px)}}@keyframes world-float{50%{transform:translateY(-7px)}}@keyframes playblink{50%{opacity:.4}}@keyframes title-in{from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@media(max-width:1120px){.game-sidebar{width:212px}.game-main{margin-left:212px}.game-content{padding-left:24px;padding-right:24px}.game-topbar{padding-left:24px;padding-right:24px}.planet-row{grid-template-columns:minmax(105px,1.2fr) minmax(67px,.7fr) minmax(76px,.83fr) 65px 15px;gap:4px}.planet-zone{font-size:4.5px}.hero-copy h1{font-size:clamp(38px,5.8vw,68px)}.landing-hero{gap:2%}}
+@media(max-width:900px){.landing{min-height:700px;height:auto;max-height:none}.landing-hero{min-height:650px;height:auto;grid-template-columns:1fr 1fr;padding-top:30px;padding-bottom:72px}.hero-copy{padding-left:0}.hero-world{width:100%}.hero-copy h1{font-size:clamp(34px,5vw,55px)}.orbit-label{font-size:5px}.game-sidebar{width:65px;padding:16px 7px 10px;align-items:center}.dashboard-brand{border:0;padding:0}.dashboard-brand>span:last-child,.player-card,.level-track,.nav-label,.game-nav-item>span:not(.nav-pixel),.game-nav-item>b,.game-nav-item>em,.game-nav-item>i,.quest-mini,.sidebar-sound .sound-label,.sound-switch,.sidebar-version{display:none}.game-nav{margin:auto 0;display:grid;gap:10px;width:100%}.game-nav-item{height:42px;justify-content:center;padding:0}.game-nav-item.active{box-shadow:inset 0 -3px var(--mint),2px 2px #0b0a20}.nav-pixel{font-size:18px}.sidebar-sound{margin:0;padding:0;justify-content:center;width:36px}.game-main{margin-left:65px}.game-skyline{left:70px}.play-grid{grid-template-columns:1fr}.game-right-column{grid-template-columns:1fr 1fr;align-items:stretch}.portal-panel{grid-row:span 2}.quest-card{min-height:155px}.achievement-card{align-self:start}.planet-row{grid-template-columns:minmax(120px,1.2fr) minmax(72px,.7fr) minmax(85px,.8fr) 72px 75px 16px}.hero-bottomline{left:30px;right:30px}}
+@media(max-width:620px){.landing{min-height:0;height:auto;max-height:none}.landing-header{height:60px;padding:0 16px}.pixel-brand{font-size:8px;gap:8px}.pixel-brand-icon{transform:scale(.8)}.landing-header-right{gap:10px}.world-status{font-size:0}.world-status i{width:7px;height:7px;margin:0}.sound-toggle{height:29px;padding:0 7px;gap:5px}.sound-label{font-size:6px}.landing-hero{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:47px 20px 62px;min-height:0}.hero-copy{padding:0}.pixel-label{font-size:6px;line-height:1.8}.hero-copy h1{font-size:clamp(31px,9vw,49px);line-height:1.55;letter-spacing:-2px;margin:21px 0 15px;text-shadow:3px 3px #71468c,5px 5px #211a49}.hero-copy h1 span{text-shadow:3px 3px #356252,5px 5px #211a49}.hero-description{font-size:15px;line-height:1.55;margin-bottom:19px}.start-button{height:49px;min-width:210px;font-size:7px}.start-hint{font-size:6px}.hero-proof{margin-top:19px;font-size:12px}.pixel-hearts{font-size:7px}.hero-world{width:min(100%,400px);margin:0 auto;aspect-ratio:1/1.04}.world-screen-top{font-size:5px;left:12px;right:12px;top:13px}.world-coordinate{font-size:5px}.coord-one{left:11px}.coord-two{right:10px}.world-caption{left:15px;right:15px;bottom:16px;padding-top:9px}.world-caption b{font-size:5px}.world-caption small{font-size:11px}.orbit-label{font-size:4px;padding:4px}.orbit-label-a{right:10%}.orbit-label-b{left:3%}.orbit-label-c{right:7%}.hero-bottomline{left:20px;right:20px;bottom:17px;font-size:5px}.mission-section{padding:60px 17px 0}.mission-heading{margin-bottom:26px}.mission-heading .pixel-label{font-size:5px}.mission-heading h2{font-size:clamp(18px,5vw,27px);line-height:1.8;margin:14px 0}.mission-heading p{font-size:14px}.mission-cards{grid-template-columns:1fr;gap:12px}.mission-card{min-height:160px;padding:14px}.mission-card h3{margin:12px 0 6px;font-size:7px}.mission-card p{font-size:13px}.pixel-progress,.tiny-bars,.pixel-path{margin-top:10px}.mission-callout{margin-top:16px;padding:11px;align-items:flex-start}.mission-callout b{font-size:5px;line-height:1.8}.mission-callout small{font-size:11px;line-height:1.35}.callout-stars{font-size:8px}.mission-enter{flex-direction:column;gap:12px;padding:28px 0 35px;font-size:6px}.enter-secondary{font-size:5px;padding:12px}.landing-footer{min-height:57px;gap:12px;flex-wrap:wrap;padding:12px 0;font-size:5px}.small-brand{font-size:6px}.small-brand .pixel-brand-icon{width:19px}.landing-footer>span:nth-child(2){display:none}.game-sidebar{inset:auto 0 0;width:auto;height:59px;padding:4px 7px;flex-direction:row;justify-content:center;border-right:0;border-top:1px solid #514a72;background:#111027f5;backdrop-filter:blur(10px)}.dashboard-brand,.sidebar-sound{display:none}.game-nav{width:100%;margin:0;display:flex;justify-content:space-around;gap:3px}.game-nav-item{height:49px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:2px 0;font:5px var(--pixel)}.game-nav-item>span:not(.nav-pixel){display:block}.game-nav-item.active{box-shadow:inset 0 -2px var(--mint)}.nav-pixel{font-size:14px;line-height:1}.game-main{margin:0}.game-topbar{height:45px;padding:0 10px}.world-breadcrumb{font-size:5px;gap:6px}.topbar-game-actions{gap:6px}.pixel-search{width:105px;height:25px;padding:0 5px}.pixel-search input{font-size:5px}.pixel-search input::placeholder{font-size:5px}.game-icon-btn{width:25px;height:25px}.online-chip{font-size:0;padding:8px}.online-chip i{margin:0}.game-content{padding:19px 11px 81px}.game-welcome{align-items:flex-end;gap:6px;margin-bottom:12px}.level-kicker{font-size:5px}.game-welcome h1{font-size:clamp(13px,4vw,20px);line-height:1.8;margin:10px 0 4px}.game-welcome h1 span{font-size:.7em}.game-welcome p{max-width:230px;font-size:12px;line-height:1.3}.add-button{min-height:34px;padding:0 7px;font-size:5px;box-shadow:2px 2px #596446}.add-button span{margin:0;font-size:11px}.demo-banner{min-height:35px;padding:5px 7px;gap:7px}.demo-banner b{font-size:5px}.demo-banner small{font-size:10px;line-height:1.2}.banner-spark{font-size:10px}.hud-grid{grid-template-columns:1fr 1fr;gap:7px}.hud-card{height:108px;padding:9px 8px}.monthly-card{grid-column:1/-1;height:112px}.hud-card-label{font-size:5px;gap:5px}.hud-pixel-icon{width:16px;height:16px;font-size:8px}.hud-card-code{font-size:4px}.hud-value{margin-top:8px}.hud-value strong{font-size:clamp(16px,5vw,23px)}.hud-value small{font-size:8px}.hud-card-footer{left:8px;right:8px;bottom:7px;gap:5px}.hud-card-footer b{font-size:5px}.hud-card-footer small{font-size:10px}.month-caption{font-size:4px}.coin-pixel{right:16px;width:14px;height:14px;font-size:7px}.coin-pixel-two{right:38px}.projection-card .hud-card-footer{gap:5px}.bar-spark{gap:1px;height:13px}.bar-spark i{width:3px}.projection-note{font-size:10px}.projection-star{right:10px;top:42px;font-size:12px}.portal-number strong{font-size:22px}.portal-number small{font-size:11px}.portal-dots{gap:3px}.portal-dots i{width:5px;height:5px}.pixel-text-button{font-size:4px;padding:2px}.hud-card-footer .pixel-text-button b{font-size:10px}.play-grid{margin-top:9px;gap:9px}.planets-panel{padding:10px 8px 0;min-height:0}.pixel-panel-head{gap:5px;padding-bottom:8px}.panel-kicker{font-size:4px}.pixel-panel-head h2{font-size:7px;margin-top:6px}.pixel-panel-head h2 span{font-size:4px;padding:3px}.inventory-controls{gap:4px;flex-direction:column-reverse;align-items:flex-end}.pixel-select{height:20px;padding:0 4px}.pixel-select select{font-size:4px;max-width:80px}.pixel-select span{font-size:11px}.inventory-controls>.pixel-text-button{font-size:4px}.planet-row{min-height:48px;grid-template-columns:minmax(0,1fr) minmax(57px,.65fr) 53px 13px;gap:3px}.planet-zone{display:none}.planet-icon{width:24px;height:24px;font-size:9px}.planet-icon:after{width:4px;height:4px}.planet-cell{gap:6px}.planet-name strong{font-size:5px}.planet-name small{font-size:9px}.planet-price{font-size:5px}.planet-price small{font-size:9px}.planet-status{font-size:4px;padding:3px}.planet-date{font-size:9px}.row-more{width:13px;font-size:12px}.inventory-foot{min-height:32px;font-size:4px;letter-spacing:-.2px}.inventory-foot kbd{font-size:4px;padding:2px}.game-right-column{grid-template-columns:1fr;gap:8px}.portal-panel{padding:9px 9px 0}.compact-head h2{font-size:6px}.compact-head .pixel-icon-button{width:20px;height:20px}.portal-item{min-height:43px;grid-template-columns:28px 1fr auto}.portal-date{height:29px}.portal-date small{font-size:4px}.portal-date strong{font-size:8px}.portal-info strong{font-size:5px}.portal-info small{font-size:9px}.portal-cost{font-size:5px}.portal-calendar{height:31px;font-size:4px}.quest-card{min-height:148px;padding:10px}.quest-card-top{font-size:4px}.quest-title{font-size:7px}.quest-card p{font-size:11px}.achievement-card{min-height:44px}.game-footer{font-size:4px;gap:10px}.game-footer span:last-child{white-space:nowrap}.pixel-dialog form{padding:15px}.dialog-head h2{font-size:8px}.dialog-copy{font-size:12px}.form-field{font-size:5px}.form-field input,.form-field select{height:33px}.dialog-actions .pixel-button,.pixel-cancel{font-size:5px}.toast{font-size:6px;line-height:1.8;bottom:70px;right:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Readability pass: playful pixel art stays in the artwork and borders; product copy uses clear type. */
+:root{--pixel:"Space Grotesk",sans-serif;--mono:"DM Mono",monospace;--terminal:"Space Grotesk",sans-serif}
+body{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.5}
+.pixel-label{font:600 11px/1.55 "DM Mono",monospace;letter-spacing:.75px}
+.hero-copy h1{font:700 clamp(46px,6.2vw,78px)/1.16 "Space Grotesk",sans-serif;letter-spacing:-3px;text-shadow:3px 3px 0 #71468c,6px 6px 0 #211a49}
+.hero-copy h1 span{text-shadow:3px 3px 0 #356252,6px 6px 0 #211a49}
+.hero-description{font:500 17px/1.7 "Space Grotesk",sans-serif;max-width:490px;color:#d1cde5}
+.start-button{font:700 12px "DM Mono",monospace;letter-spacing:.6px}
+.start-hint{font:600 10px/2 "DM Mono",monospace}
+.start-hint kbd{font:600 10px "DM Mono",monospace}
+.hero-proof{font:500 14px "Space Grotesk",sans-serif;color:#aaa5c5}
+.world-screen-top{font:600 10px "DM Mono",monospace}
+.world-coordinate{font:500 9px "DM Mono",monospace}
+.world-caption b{font:700 10px "DM Mono",monospace}.world-caption small{font:500 14px "Space Grotesk",sans-serif}
+.orbit-label{font:700 9px "DM Mono",monospace;padding:6px 8px}
+.hero-bottomline{font:600 9px "DM Mono",monospace;letter-spacing:.5px}
+.mission-heading .pixel-label{font:600 10px "DM Mono",monospace}
+.mission-heading h2{font:700 clamp(27px,4vw,42px)/1.25 "Space Grotesk",sans-serif;letter-spacing:-1.5px}
+.mission-heading p{font:500 17px/1.65 "Space Grotesk",sans-serif}
+.mission-card-top{font:700 11px "DM Mono",monospace}
+.mission-card h3{font:700 13px/1.4 "DM Mono",monospace}
+.mission-card p{font:500 15px/1.55 "Space Grotesk",sans-serif}
+.mission-callout b{font:700 10px "DM Mono",monospace}.mission-callout small{font:500 14px "Space Grotesk",sans-serif}
+.mission-enter{font:700 10px "DM Mono",monospace}.enter-secondary{font:700 10px "DM Mono",monospace}
+.landing-footer{font:600 9px "DM Mono",monospace}.small-brand{font-size:9px}
+.game-sidebar .pixel-brand{font-size:10px}
+.player-card small{font:600 9px "DM Mono",monospace}.player-card strong{font:700 12px "Space Grotesk",sans-serif}
+.level-track>div:first-child{font:600 9px "DM Mono",monospace}
+.nav-label{font:700 10px "DM Mono",monospace}
+.game-nav-item{font:600 13px "Space Grotesk",sans-serif}
+.quest-mini-top{font:700 9px "DM Mono",monospace}.quest-mini>strong{font:600 13px/1.5 "Space Grotesk",sans-serif}
+.quest-mini-bottom{font:700 10px "DM Mono",monospace}
+.sidebar-version{font:600 8px "DM Mono",monospace}
+.world-breadcrumb{font:600 10px "DM Mono",monospace}
+.pixel-search input{font:500 12px "Space Grotesk",sans-serif}.pixel-search input::placeholder{font:500 11px "Space Grotesk",sans-serif}
+.online-chip{font:700 8px "DM Mono",monospace}
+.level-kicker{font:700 10px "DM Mono",monospace}
+.game-welcome h1{font:700 clamp(29px,3vw,42px)/1.16 "Space Grotesk",sans-serif;letter-spacing:-1.5px;text-shadow:2px 2px #4c3b70}
+.game-welcome h1 span{font-size:.9em}
+.game-welcome p{font:500 16px/1.5 "Space Grotesk",sans-serif;color:#cbc6dd}
+.pixel-button{font:700 11px "DM Mono",monospace;letter-spacing:.25px}
+.demo-banner b{font:700 9px "DM Mono",monospace}.demo-banner small{font:500 13px "Space Grotesk",sans-serif}
+.hud-card-label{font:700 10px "DM Mono",monospace;letter-spacing:.45px}
+.hud-card-code{font-size:8px}
+.hud-value strong{font-size:clamp(27px,3vw,39px);font-family:"Space Grotesk",sans-serif;letter-spacing:-1px}
+.hud-value small{font:700 20px "Space Grotesk",sans-serif}
+.hud-card-footer b{font:700 10px "DM Mono",monospace}
+.hud-card-footer small,.projection-note{font:500 13px "Space Grotesk",sans-serif}
+.month-caption{font:600 8px "DM Mono",monospace}
+.portal-number strong{font:700 35px "Space Grotesk",sans-serif}.portal-number small{font:500 14px "Space Grotesk",sans-serif}
+.pixel-text-button{font:700 9px "DM Mono",monospace}
+.pixel-panel-head h2{font:700 16px "Space Grotesk",sans-serif;letter-spacing:.2px}
+.panel-kicker{font:700 9px "DM Mono",monospace;letter-spacing:.45px}
+.pixel-select select{font:600 10px "Space Grotesk",sans-serif;max-width:145px}
+.inventory-controls>.pixel-text-button{font-size:9px}
+.planet-row{min-height:59px}
+.planet-name strong{font:700 12px "Space Grotesk",sans-serif}
+.planet-name small{font:500 12px "Space Grotesk",sans-serif}
+.planet-zone{font:600 10px "DM Mono",monospace}
+.planet-price{font:700 11px "DM Mono",monospace}.planet-price small{font:500 10px "DM Mono",monospace}
+.planet-status{font:700 8px "DM Mono",monospace;padding:4px 6px}
+.planet-date{font:600 12px "Space Grotesk",sans-serif}
+.inventory-foot{font:600 8px "DM Mono",monospace}
+.portal-info strong{font:700 11px "Space Grotesk",sans-serif}.portal-info small{font:500 11px "Space Grotesk",sans-serif}
+.portal-cost{font:700 10px "DM Mono",monospace}
+.portal-calendar{font:700 9px "DM Mono",monospace}
+.quest-card-top{font:700 8px "DM Mono",monospace}
+.quest-title{font:700 14px/1.4 "DM Mono",monospace}
+.quest-card p{font:500 13px/1.5 "Space Grotesk",sans-serif}
+.quest-bottom{font:600 8px "DM Mono",monospace}
+.achievement-card>div:nth-child(2)>span{font:700 8px "DM Mono",monospace}
+.achievement-card strong{font:700 10px "DM Mono",monospace}
+.achievement-card small{font:500 12px "Space Grotesk",sans-serif}
+.game-footer{font:600 8px "DM Mono",monospace}
+.empty-state strong{font:700 12px "DM Mono",monospace}.empty-state>span:last-child{font:500 14px "Space Grotesk",sans-serif}
+.dialog-head h2{font:700 18px "Space Grotesk",sans-serif}
+.dialog-copy{font:500 14px/1.5 "Space Grotesk",sans-serif;color:#d0cadd}
+.form-field{font:700 10px "DM Mono",monospace;line-height:1.4}
+.form-field input,.form-field select,.form-field textarea{font:500 14px "Space Grotesk",sans-serif}
+.form-field textarea{min-height:74px;resize:vertical;padding:9px;border:1px solid #4d486c;background:#171632;color:#f4ebd0;outline:none}
+.optional-label{font:600 9px "DM Mono",monospace;color:#aaa2bf}
+.pixel-cancel{font:700 10px "DM Mono",monospace}
+.toast{font:700 11px "DM Mono",monospace;line-height:1.5}
+@media(max-width:900px){.game-nav-item{font-size:12px}.planet-name strong{font-size:11px}.planet-name small{font-size:11px}.planet-status{font-size:8px}}
+@media(max-width:620px){
+  .pixel-label{font-size:9px}.hero-copy h1{font-size:clamp(36px,10vw,52px);line-height:1.18;letter-spacing:-1.8px}
+  .hero-description{font-size:16px;line-height:1.55}.start-button{font-size:10px}.start-hint,.start-hint kbd{font-size:8px}
+  .world-screen-top{font-size:8px}.world-coordinate{font-size:7px}.world-caption b{font-size:8px}.world-caption small{font-size:13px}.orbit-label{font-size:7px}.hero-bottomline{font-size:7px}
+  .mission-heading .pixel-label{font-size:8px}.mission-heading h2{font-size:clamp(23px,7vw,33px)}.mission-heading p{font-size:15px}
+  .mission-card h3{font-size:11px}.mission-card p{font-size:15px}.mission-callout b{font-size:8px}.mission-callout small{font-size:13px}.mission-enter,.enter-secondary{font-size:8px}.landing-footer{font-size:7px}
+  .game-nav-item{font-size:8px}.world-breadcrumb{font-size:8px}.pixel-search input{font-size:11px}.pixel-search input::placeholder{font-size:10px}
+  .level-kicker{font-size:8px}.game-welcome h1{font-size:clamp(23px,7vw,32px);line-height:1.15}.game-welcome h1 span{font-size:.82em}.game-welcome p{font-size:14px}
+  .pixel-button{font-size:9px}.demo-banner b{font-size:8px}.demo-banner small{font-size:12px}
+  .hud-card-label{font-size:8px;letter-spacing:0}.hud-card-code{font-size:7px}.hud-value strong{font-size:clamp(25px,7vw,34px)}.hud-value small{font-size:16px}
+  .hud-card-footer b{font-size:8px}.hud-card-footer small,.projection-note{font-size:11px}.month-caption{font-size:6px}.portal-number strong{font-size:29px}.portal-number small{font-size:12px}.pixel-text-button{font-size:7px}
+  .panel-kicker{font-size:7px}.pixel-panel-head h2{font-size:13px}.pixel-panel-head h2 span{font-size:8px}.pixel-select select{font-size:8px;max-width:120px}.inventory-controls>.pixel-text-button{font-size:7px}
+  .planet-row{min-height:56px}.planet-name strong{font-size:10px}.planet-name small{font-size:10px}.planet-price{font-size:9px}.planet-price small{font-size:8px}.planet-status{font-size:6px;padding:4px}.planet-date{font-size:10px}.inventory-foot{font-size:6px}
+  .portal-info strong{font-size:10px}.portal-info small{font-size:10px}.portal-cost{font-size:9px}.portal-calendar{font-size:7px}
+  .quest-card-top{font-size:7px}.quest-title{font-size:12px}.quest-card p{font-size:12px}.quest-bottom{font-size:7px}.achievement-card strong{font-size:8px}.achievement-card small{font-size:11px}
+  .game-footer{font-size:6px}.dialog-head h2{font-size:15px}.dialog-copy{font-size:13px}.form-field{font-size:8px}.form-field input,.form-field select,.form-field textarea{font-size:13px}.pixel-cancel{font-size:8px}.dialog-actions .pixel-button{font-size:8px}.toast{font-size:9px}
+}
+
+.landing-exit{animation:landing-out .24s steps(4) forwards}@keyframes landing-out{to{opacity:0;transform:scale(1.025);filter:brightness(1.5)}}
+
+/* Category analytics: colorful, readable bars inside the game HUD. */
+.category-card{min-height:215px;padding-bottom:14px}
+.category-breakdown{position:relative;z-index:1;display:grid;gap:11px;margin:14px 0 12px}
+.category-row{display:grid;grid-template-columns:minmax(78px,1fr) minmax(55px,1.2fr) auto;align-items:center;gap:9px;font:600 12px "Space Grotesk",sans-serif;color:#f5efff}
+.category-row strong{font-size:12px;color:#fff1b4;white-space:nowrap}
+.category-track{height:10px;overflow:hidden;background:#241e42;border:1px solid #61517f}
+.category-fill{display:block;height:100%;background:#bbf28d;box-shadow:0 0 9px #baf58c75}
+.category-fill.color-1{background:#f59cd1;box-shadow:0 0 9px #f59cd175}.category-fill.color-2{background:#91b4ff;box-shadow:0 0 9px #91b4ff75}.category-fill.color-3{background:#ffd77c;box-shadow:0 0 9px #ffd77c75}
+.quest-card-top,.quest-bottom{font-size:10px}
+.quest-title{font:700 18px/1.25 "Space Grotesk",sans-serif;letter-spacing:.2px}
+.quest-bottom{position:relative;z-index:1}
+.inventory-foot,.sidebar-version,.achievement-card>div:nth-child(2)>span,.achievement-card strong{font-size:10px}
+.pixel-label,.panel-kicker,.level-kicker,.online-chip,.world-breadcrumb,.hud-card-label,.month-caption,.nav-label,.level-track>div:first-child{font-size:10px}
+.mission-card h3{font:700 15px "Space Grotesk",sans-serif}
+.mission-callout b,.mission-enter,.enter-secondary{font-size:12px}
+.start-button{font-size:13px}
+.landing-footer{font-size:10px}
+.planet-status{font-size:9px}
+.pixel-text-button,.portal-calendar{font-size:11px}
+.planet-zone{font-size:11px}
+.planet-price{font-size:12px}
+.form-field{font-size:11px}
+.pixel-cancel,.dialog-actions .pixel-button{font-size:12px}
+@media(max-width:620px){
+  .game-nav-item{font:600 10px "Space Grotesk",sans-serif;min-width:0}
+  .game-nav-item .nav-pixel{font-size:16px}
+  .player-card small,.quest-mini-top,.quest-mini-bottom,.level-track>div:first-child{font-size:10px}
+  .quest-mini>strong{font-size:13px}
+  .world-breadcrumb{font-size:10px}
+  .pixel-search input,.pixel-search input::placeholder{font-size:12px}
+  .level-kicker,.hud-card-label,.panel-kicker,.pixel-label{font-size:10px}
+  .game-welcome h1{font-size:clamp(25px,7vw,34px)}
+  .game-welcome p{font-size:15px}
+  .add-button,.pixel-button{font-size:11px}
+  .demo-banner b,.mission-callout b{font-size:10px}
+  .demo-banner small{font-size:13px}
+  .hud-card-code{display:none}
+  .hud-card-label{gap:5px}
+  .hud-card-footer b{font-size:10px}
+  .month-caption{font-size:8px}
+  .pixel-text-button{font-size:10px}
+  .panel-kicker{font-size:9px}
+  .pixel-panel-head h2{font-size:15px}
+  .pixel-select select,.inventory-controls>.pixel-text-button{font-size:10px}
+  .planet-row{min-height:62px}
+  .planet-name strong{font-size:12px}
+  .planet-name small,.planet-price small,.portal-info small{font-size:11px}
+  .planet-price,.planet-date,.portal-info strong,.portal-cost{font-size:11px}
+  .planet-status{font-size:9px}
+  .inventory-foot{font-size:9px;line-height:1.5}
+  .portal-calendar{font-size:10px}
+  .portal-date small{font-size:9px}
+  .portal-date strong{font-size:12px}
+  .quest-card-top,.quest-bottom{font-size:9px}
+  .quest-title{font-size:17px}
+  .category-row,.category-row strong{font-size:12px}
+  .achievement-card strong{font-size:10px}
+  .achievement-card small,.quest-card p{font-size:13px}
+  .game-footer{font-size:9px}
+  .dialog-head h2{font-size:19px}
+  .dialog-copy{font-size:14px}
+  .form-field{font-size:10px}
+  .form-field input,.form-field select,.form-field textarea{font-size:15px}
+  .pixel-cancel,.dialog-actions .pixel-button{font-size:10px}
+  .toast{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Legibility pass: content uses a clean, generously sized face; pixel type stays decorative. */
+body{-webkit-font-smoothing:antialiased;font-size:16px}
+.pixel-label,.world-status,.sound-toggle,.start-hint,.world-screen-top,.world-coordinate,.world-caption b,.orbit-label,.hero-bottomline,.mission-card-top,.mission-callout b,.mission-enter,.enter-secondary,.landing-footer{font-family:"DM Mono",monospace;font-size:12px;line-height:1.5}
+.hero-description,.hero-proof,.world-caption small,.mission-heading p,.mission-card p,.mission-callout small{font-family:"Space Grotesk",sans-serif;font-size:17px;line-height:1.6}
+.start-button{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:700}
+.mission-card h3{font-size:17px;line-height:1.35}
+.world-status,.world-coordinate,.orbit-label,.world-screen-top,.hero-bottomline{color:#c8c3e1}
+.game-nav-item,.player-card strong,.quest-mini>strong{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.player-card small,.level-track>div:first-child,.nav-label,.quest-mini-top,.quest-mini-bottom,.sidebar-version,.world-breadcrumb,.online-chip,.level-kicker,.hud-card-label,.hud-card-code,.month-caption,.panel-kicker,.pixel-text-button,.portal-calendar,.inventory-foot,.game-footer{font-family:"DM Mono",monospace;font-size:12px;line-height:1.45}
+.game-welcome h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,3.2vw,46px);line-height:1.12}
+.game-welcome p,.demo-banner small,.hud-card-footer small,.projection-note,.planet-name strong,.planet-name small,.planet-date,.portal-info strong,.portal-info small,.portal-number small,.achievement-card small,.quest-card p,.empty-state>span:last-child{font-family:"Space Grotesk",sans-serif;font-size:15px;line-height:1.45}
+.hud-card-label{font-size:12px}.hud-card-code,.month-caption{font-size:10px}
+.pixel-panel-head h2,.compact-head h2{font-family:"Space Grotesk",sans-serif;font-size:19px;line-height:1.2}
+.pixel-select select{font-family:"Space Grotesk",sans-serif;font-size:13px}
+.planet-row{min-height:72px}
+.planet-name strong{font-size:15px;color:#fff8e6;white-space:normal}
+.planet-name small{font-size:14px;color:#d0cbe1;white-space:normal}
+.planet-zone{font:500 12px "DM Mono",monospace;color:#d1cce2;white-space:normal}
+.planet-price{font:700 14px "Space Grotesk",sans-serif}.planet-price small{font:500 12px "Space Grotesk",sans-serif}
+.planet-status{font:600 10px "DM Mono",monospace}
+.planet-date{font:600 14px "Space Grotesk",sans-serif}
+.portal-item{min-height:60px}
+.portal-date{min-width:40px;height:42px}
+.portal-date small{font:600 10px "DM Mono",monospace}
+.portal-date strong{font:700 15px "Space Grotesk",sans-serif}
+.portal-info strong{font-size:14px}.portal-info small{font-size:13px;color:#d0cbe1}
+.portal-cost{font:700 13px "Space Grotesk",sans-serif}
+.portal-number small{font-size:15px}
+.quest-card-top,.quest-bottom{font:600 11px/1.5 "DM Mono",monospace}
+.quest-title{font:700 19px/1.3 "Space Grotesk",sans-serif}
+.category-row,.category-row strong{font-size:14px}
+.achievement-card>div:nth-child(2)>span,.achievement-card strong{font:600 11px/1.4 "DM Mono",monospace}
+.dialog-head h2{font:700 24px/1.2 "Space Grotesk",sans-serif}
+.dialog-copy{font:500 16px/1.5 "Space Grotesk",sans-serif}
+.form-field{font:700 13px/1.4 "DM Mono",monospace;color:#e4def0;gap:8px}
+.optional-label{font-size:11px}
+.form-field input,.form-field select,.form-field textarea{min-height:46px;font:500 16px "Space Grotesk",sans-serif;color:#fff8e8}
+.form-field textarea{min-height:92px}
+.pixel-dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.pixel-dialog form{padding:24px}
+.dialog-actions .pixel-button,.pixel-cancel{font:700 13px "DM Mono",monospace;min-height:46px}
+.toast{font:700 14px/1.45 "Space Grotesk",sans-serif}
+@media(max-width:900px){
+  .planet-row{grid-template-columns:minmax(0,1fr) auto auto 30px;gap:10px}
+  .planet-zone{display:none}
+}
+@media(max-width:620px){
+  .pixel-label,.world-status,.sound-toggle,.start-hint,.world-screen-top,.world-caption b,.orbit-label,.hero-bottomline,.mission-card-top,.mission-callout b,.mission-enter,.enter-secondary,.landing-footer{font-size:11px}
+  .world-coordinate{font-size:10px}
+  .hero-description,.hero-proof,.world-caption small,.mission-heading p,.mission-card p,.mission-callout small{font-size:16px}
+  .start-button{font-size:14px}
+  .mission-card h3{font-size:16px}
+  .game-nav-item{font-size:11px}
+  .game-welcome p,.demo-banner small,.hud-card-footer small,.projection-note{font-size:14px}
+  .hud-card-label,.world-breadcrumb,.panel-kicker,.pixel-text-button,.portal-calendar,.inventory-foot{font-size:10px}
+  .game-welcome h1{font-size:clamp(28px,8vw,36px)}
+  .pixel-panel-head h2,.compact-head h2{font-size:17px}
+  .planet-name strong{font-size:14px}.planet-name small{font-size:13px}
+  .planet-price,.planet-date{font-size:12px}.planet-price small{font-size:11px}
+  .planet-status{font-size:9px}
+  .portal-info strong{font-size:13px}.portal-info small{font-size:12px}
+  .portal-cost{font-size:12px}
+  .quest-title{font-size:17px}.category-row,.category-row strong{font-size:12px}
+  .dialog-head h2{font-size:21px}
+  .dialog-copy{font-size:15px}
+  .form-field{font-size:11px}
+  .form-field input,.form-field select,.form-field textarea{font-size:16px}
+  .pixel-dialog form{padding:18px}
+  .dialog-actions .pixel-button,.pixel-cancel{font-size:11px}
+}
+
+/* SubVerse home: a custom pink nebula, orbiting world, and a quieter feature section. */
+.landing{height:auto;min-height:790px;max-height:none;background:#0d091a;isolation:isolate}
+.landing::before{content:"";position:absolute;inset:-24%;z-index:-1;background:radial-gradient(ellipse at 67% 46%,#8e2c7b77 0,transparent 27%),radial-gradient(ellipse at 27% 70%,#492c9b88 0,transparent 33%),radial-gradient(ellipse at 83% 8%,#d4479855 0,transparent 23%),radial-gradient(ellipse at 50% 50%,#24113f 0,transparent 70%);filter:blur(20px);animation:nebula-drift 22s ease-in-out infinite alternate}
+.landing::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#100a1aaa 0%,transparent 60%),linear-gradient(0deg,#110a1d77,transparent 35%)}
+.star-canvas{z-index:1;image-rendering:auto;opacity:.9}
+.landing-scanlines{z-index:1;opacity:.14}
+.landing-header{height:88px;border-color:#f3d9ff1a;padding-inline:clamp(24px,7vw,110px)}
+.pixel-brand{font:800 19px "Syne",sans-serif;letter-spacing:1.2px;gap:12px;color:#fff4fb}
+.pixel-brand .brand-mark{width:42px;height:42px;overflow:visible;filter:drop-shadow(0 0 14px #f070d577);animation:brand-float 4s ease-in-out infinite}
+.brand-mark .brand-orbit{fill:none;stroke:#ffa3df;stroke-width:1.6;stroke-dasharray:4 3;transform-box:fill-box;transform-origin:center;animation:brand-orbit-spin 12s linear infinite}
+.brand-mark .brand-spark{fill:#f49bda;stroke:#ffe3f6;stroke-width:.8;transform-origin:center;animation:brand-pulse 3s ease-in-out infinite}
+.brand-mark circle{fill:#fff0b5;filter:drop-shadow(0 0 5px #fff0b5)}
+.brand-accent{color:#f49bda}
+.landing-header-right{display:none}
+.header-link{color:#e4d2ef;text-decoration:none;font:600 12px "DM Mono",monospace;letter-spacing:.08em;transition:color .2s,transform .2s}
+.header-link span{margin-left:8px;color:#ff9bd8}.header-link:hover{color:#ffb2e2;transform:translateY(2px)}
+.landing-hero{max-width:1390px;min-height:700px;height:calc(100svh - 88px);max-height:900px;padding:30px clamp(28px,5vw,72px) 52px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:2%;overflow:hidden}
+.hero-copy{padding:0 0 15px 8px;max-width:630px}
+.hero-eyebrow,.section-eyebrow{display:flex;align-items:center;gap:11px;color:#f1b7e5;font:600 12px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow-orbit{display:inline-block;width:12px;height:12px;border:1px solid #ff8fd2;border-radius:50%;position:relative;box-shadow:0 0 14px #ff8fd288;animation:eyebrow-pulse 2.4s ease-in-out infinite}
+.eyebrow-orbit:after{content:"";position:absolute;width:4px;height:4px;right:-2px;top:0;background:#fff0b5;border-radius:50%;box-shadow:0 0 8px #fff0b5}
+.hero-copy h1{font:800 clamp(48px,6.2vw,84px)/.99 "Syne",sans-serif;letter-spacing:-.065em;margin:28px 0 24px;color:#fff7fb;text-shadow:0 7px 40px #f25ab844;animation:hero-title-in .85s cubic-bezier(.16,1,.3,1) both}
+.hero-copy h1 span{display:inline-block;background:linear-gradient(100deg,#ffacd9 3%,#dc83ff 49%,#b7a4ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 10px 24px #d054b955)}
+.hero-description{max-width:465px;margin:0 0 28px;color:#d1c4df;font:500 clamp(17px,1.55vw,20px)/1.55 "Space Grotesk",sans-serif;letter-spacing:0}
+.hero-actions{gap:0;margin:0 0 12px}
+.start-button{position:relative;isolation:isolate;overflow:hidden;min-width:255px;height:62px;padding:0 22px;border:1px solid #ffc2e8;background:linear-gradient(115deg,#ffb0dc,#f18bda 46%,#c399ff);color:#23122f;box-shadow:0 5px 0 #814a92,0 12px 35px #e352b84a;font:800 14px "Syne",sans-serif;letter-spacing:.06em;transition:transform .22s,box-shadow .22s,filter .22s}
+.start-button:before{content:"";position:absolute;z-index:-1;top:-30%;bottom:-30%;left:-35%;width:20%;transform:rotate(20deg);background:#ffffff77;filter:blur(8px);animation:button-sheen 4.5s ease-in-out infinite}
+.start-button:after{content:none}.start-button:hover{transform:translateY(-4px);filter:saturate(1.1);box-shadow:0 8px 0 #814a92,0 18px 48px #e352b877}.start-button:active{transform:translateY(1px);box-shadow:0 2px 0 #814a92}
+.button-arrow{font:22px "Space Grotesk",sans-serif}
+.google-signin{display:flex;align-items:center;gap:12px;width:min(100%,335px);min-height:54px;margin-top:14px;padding:9px 13px;border:1px solid #ffffff36;border-radius:12px;background:#ffffff0d;color:#fff6fd;text-align:left;font:600 14px "Space Grotesk",sans-serif;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .2s}
+.google-signin:hover{background:#ffffff17;border-color:#ffade0aa;transform:translateY(-2px)}
+.google-signin svg{width:22px;height:22px;flex:none;background:#fff;border-radius:50%;padding:3px}
+.google-soon{margin-left:auto;color:#e7a9da;font:600 9px "DM Mono",monospace;letter-spacing:.08em}
+.hero-note{margin:10px 0 0;color:#aaa0bd;font:12px/1.5 "Space Grotesk",sans-serif}
+.hero-universe{position:relative;isolation:isolate;justify-self:stretch;align-self:stretch;min-height:480px;overflow:visible;perspective:900px;--px:0px;--py:0px;animation:universe-arrive 1.1s cubic-bezier(.16,1,.3,1) .12s both}
+.hero-universe:before{content:"";position:absolute;inset:9% 4%;z-index:-2;border-radius:50%;background:radial-gradient(ellipse,#c147b326 0,transparent 66%);filter:blur(16px);animation:nebula-breathe 8s ease-in-out infinite}
+.hero-universe:after{content:"";position:absolute;inset:14% 10%;z-index:-1;border:1px solid #f4b9ef15;border-radius:50%;transform:rotate(-18deg) scaleY(.55);box-shadow:0 0 70px #a04cde13,inset 0 0 60px #a04cde13}
+.nebula{position:absolute;border-radius:50%;filter:blur(35px);opacity:.56;pointer-events:none}
+.nebula-one{width:42%;height:31%;left:13%;top:19%;background:#b232a755;animation:cloud-drift 12s ease-in-out infinite alternate}
+.nebula-two{width:36%;height:38%;right:5%;bottom:15%;background:#6145da55;animation:cloud-drift 15s ease-in-out infinite alternate-reverse}
+.constellation{position:absolute;color:#ffc2e8;font-size:20px;text-shadow:0 0 18px #f6a3e5;animation:constellation-twinkle 3.8s ease-in-out infinite}
+.constellation i{display:inline-block;width:3px;height:3px;margin:0 12px;vertical-align:middle;border-radius:50%;background:#fff}
+.constellation-one{right:10%;top:17%}.constellation-two{left:10%;bottom:27%;animation-delay:1.3s}
+.hero-planet{position:absolute;width:min(34vw,405px);height:min(34vw,405px);min-width:285px;min-height:285px;left:50%;top:49%;transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py)));animation:planet-float 7s ease-in-out infinite;transition:transform .4s ease-out}
+.planet-glow{position:absolute;inset:-24%;border-radius:50%;background:radial-gradient(circle,#ed5bb555 0, #9c52dc26 43%,transparent 70%);filter:blur(14px);animation:planet-glow 5s ease-in-out infinite alternate}
+.planet-ring{position:absolute;z-index:2;left:-27%;top:35%;width:154%;height:33%;border:2px solid #ffbbe7a1;border-left-color:#e5aaff55;border-right-color:#fff0e899;border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 12px #f79bdf48,inset 0 0 9px #f79bdf32;animation:ring-turn 12s linear infinite}
+.planet-ring:after{content:"";position:absolute;inset:11% 6%;border:1px solid #dca7ff72;border-radius:50%}
+.planet-surface{position:absolute;inset:7%;overflow:hidden;border:1px solid #ffd7f1a6;border-radius:50%;background:radial-gradient(circle at 28% 23%,#ffe0f5 0 1%,transparent 9%),radial-gradient(ellipse at 34% 31%,#ffbee5 0,#ed79ca 24%,transparent 50%),radial-gradient(ellipse at 68% 75%,#8336c8 0,#7034b1 30%,transparent 61%),radial-gradient(circle at 37% 29%,#f6a4d8 0,#cc64bd 38%,#7b36ac 72%,#432576 100%);box-shadow:inset -26px -18px 46px #150c34aa,inset 15px 10px 35px #ffe7fb69,0 0 32px #f676cf61;animation:planet-surface-glow 6s ease-in-out infinite alternate}
+.planet-surface:before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(155deg,transparent 0 35px,#ffd6f322 36px 42px,transparent 44px 67px);mix-blend-mode:screen;animation:planet-clouds 19s linear infinite}
+.planet-surface:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff3ff38 48%,transparent 56%);transform:translateX(-110%);animation:planet-sheen 8s ease-in-out infinite}
+.surface-cloud{position:absolute;display:block;border-radius:50%;background:#ffc5e839;filter:blur(7px)}
+.cloud-one{width:54%;height:13%;left:14%;top:35%;transform:rotate(-20deg)}.cloud-two{width:62%;height:17%;right:2%;top:58%;background:#d8a3ff30;transform:rotate(-25deg)}.cloud-three{width:44%;height:11%;left:24%;bottom:16%;background:#fff0fb31;transform:rotate(15deg)}
+.planet-shine{position:absolute;left:20%;top:14%;width:18%;height:9%;border-radius:50%;background:#fff8fb88;filter:blur(10px);transform:rotate(-30deg)}
+.orbit{position:absolute;left:50%;top:49%;border:1px solid #f2b8f42b;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);pointer-events:none}
+.orbit-back{width:95%;height:42%;animation:orbit-spin 32s linear infinite}
+.orbit-mid{width:111%;height:57%;transform:translate(-50%,-50%) rotate(27deg);border-color:#f19bdc38;animation:orbit-counter 41s linear infinite}
+.orbit-front{width:82%;height:69%;transform:translate(-50%,-50%) rotate(72deg);border-color:#9d8cff36;animation:orbit-spin 48s linear infinite}
+.orbit-dot{position:absolute;display:block;width:13px;height:13px;border:2px solid #fff0fa;border-radius:50%;background:#ff8ed7;box-shadow:0 0 12px #ff73ce,0 0 27px #ff73ce88}
+.dot-one{left:13%;top:19%}.dot-two{right:10%;bottom:16%;width:8px;height:8px;background:#d3aaff}.dot-three{right:12%;top:20%;width:10px;height:10px;background:#fff0bd;box-shadow:0 0 15px #fff0bd}.dot-four{left:3%;top:48%;width:7px;height:7px;background:#a9e8ff;box-shadow:0 0 12px #a9e8ff}
+.float-note{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #f6c3ee36;border-radius:14px;background:linear-gradient(130deg,#24152fdd,#18152be8);box-shadow:0 14px 40px #08061177;backdrop-filter:blur(12px);animation:note-float 5.5s ease-in-out infinite}
+.float-note span:last-child{display:grid;gap:4px}.float-note small{color:#d2a8d2;font:600 9px "DM Mono",monospace;letter-spacing:.1em}.float-note b{color:#fff0f9;font:600 13px "Space Grotesk",sans-serif}.note-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ff9fdb19;color:#ffa5df;font-size:19px}
+.note-top{right:3%;top:18%}.note-bottom{left:1%;bottom:18%;animation-delay:-2.6s}.note-bottom .note-icon{background:#a798ff1d;color:#c6baff}
+.universe-caption{position:absolute;left:8%;right:8%;bottom:3%;display:flex;align-items:center;gap:10px;color:#c3b1d5;font:600 10px "DM Mono",monospace;letter-spacing:.12em}
+.universe-caption i{height:1px;flex:1;background:linear-gradient(90deg,#f48cda66,#b59cff22)}.universe-caption b{font:18px "Space Grotesk",sans-serif;color:#ffabd9;animation:arrow-bob 1.8s ease-in-out infinite}
+.mission-section{position:relative;overflow:hidden;padding:106px clamp(22px,7vw,100px) 0;color:#fff0fa;background:radial-gradient(ellipse at 15% 38%,#45225466,transparent 38%),radial-gradient(ellipse at 88% 74%,#3d296b66,transparent 37%),linear-gradient(145deg,#171020,#21132d 47%,#171328);background-image:radial-gradient(#f4b8ed12 1px,transparent 1px),radial-gradient(ellipse at 15% 38%,#45225466,transparent 38%),radial-gradient(ellipse at 88% 74%,#3d296b66,transparent 37%),linear-gradient(145deg,#171020,#21132d 47%,#171328);background-size:23px 23px,auto,auto,auto}
+.mission-section:before{inset:0;background:linear-gradient(90deg,#1c132a55,transparent 45%,#1a142655)}
+.mission-inner{max-width:1120px}
+.mission-heading{max-width:720px;margin-bottom:48px}
+.section-eyebrow{justify-content:center;color:#f4acd9}
+.section-eyebrow span{color:#ff83cf;font-size:20px;animation:constellation-twinkle 2.8s infinite}
+.mission-heading h2{font:800 clamp(34px,4.4vw,56px)/1.08 "Syne",sans-serif;letter-spacing:-.045em;color:#fff4fb;margin:20px 0 17px}
+.mission-heading h2 span{background:linear-gradient(90deg,#f4a2dc,#c6a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mission-heading p{color:#d2c2de;font:500 17px/1.6 "Space Grotesk",sans-serif}
+.mission-cards{gap:18px}
+.mission-card{min-height:245px;padding:23px 23px 20px;border:1px solid #e8a8e432;border-radius:17px;background:linear-gradient(145deg,#261a36eF,#211931ef);box-shadow:0 16px 42px #08061155;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;animation:card-rise .7s both}
+.mission-card:nth-child(2){animation-delay:.12s}.mission-card:nth-child(3){animation-delay:.24s}
+.mission-card:hover{transform:translateY(-8px);border-color:#f0a9e988;box-shadow:0 23px 55px #d64db522}
+.mission-card-top{font:600 11px "DM Mono",monospace;letter-spacing:.09em;color:#c5a8d2}
+.mini-sprite{border:1px solid #e7a8e555;border-radius:10px;background:#f58cda15;color:#ffaddd;box-shadow:none}
+.sprite-coin{background:#ffe39514;color:#ffe08e}.sprite-star{background:#bc9cff17;color:#c5a7ff}
+.mission-card h3{font:700 21px "Syne",sans-serif;color:#fff2fb;margin:22px 0 10px;letter-spacing:-.02em}
+.mission-card p{max-width:290px;color:#c7bbd4;font:500 15px/1.65 "Space Grotesk",sans-serif}
+.card-renew{background:radial-gradient(ellipse at 100% 100%,#7e356b38,transparent 49%),linear-gradient(145deg,#291a38,#20182e)}
+.card-spend{background:radial-gradient(ellipse at 100% 100%,#7d4d7c36,transparent 49%),linear-gradient(145deg,#261b39,#1f192f)}
+.card-choose{background:radial-gradient(ellipse at 100% 100%,#51468d39,transparent 49%),linear-gradient(145deg,#241b3b,#1c192f)}
+.card-decoration{position:absolute;right:20px;bottom:9px;color:#f58ed34a;font:800 54px "Syne",sans-serif;line-height:1;transform:rotate(-12deg);pointer-events:none}
+.card-decoration i{font-style:normal;font-size:20px;vertical-align:top}.spend-stamp{color:#ffe09448}.date-stamp{color:#c3a5ff4e;font-size:29px;right:18px;transform:rotate(6deg)}.date-stamp i{font-size:30px}
+.section-footnote{display:flex;align-items:center;gap:14px;margin:35px auto 56px;padding:17px 20px;max-width:650px;color:#d0bddc;font:500 12px/1.7 "DM Mono",monospace;letter-spacing:.04em}
+.section-footnote b{color:#fff0fa;font-weight:500}.footnote-star{font-size:25px;color:#ff94d5;text-shadow:0 0 18px #ff75ce88}.footnote-orbit{margin-left:auto;width:38px;height:19px;border:1px solid #d19be899;border-radius:50%;transform:rotate(-26deg);position:relative}.footnote-orbit:after{content:"";position:absolute;right:1px;top:2px;width:5px;height:5px;background:#ff9cdc;border-radius:50%;box-shadow:0 0 9px #ff9cdc}
+.landing-footer{min-height:75px;border-color:#f1c3ed20;color:#b9a9c5;font:500 10px "DM Mono",monospace}
+.landing-footer .pixel-brand{font-size:15px}.landing-footer .brand-mark{width:32px;height:32px}.small-brand .pixel-brand-icon{transform:none}
+.warp-overlay{position:fixed;z-index:100;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,#421a55 0,#160b27 41%,#080711 100%);transition:opacity .4s,visibility .4s}
+.warp-overlay.is-active{visibility:visible;opacity:1}
+.warp-overlay:before,.warp-overlay:after{content:"";position:absolute;inset:-60%;border:1px solid #fba7e82b;border-radius:50%;transform:scale(.1);opacity:0}
+.warp-overlay.is-active:before{animation:warp-expand 1.35s cubic-bezier(.12,.7,.23,1) both}
+.warp-overlay.is-active:after{animation:warp-expand 1.25s cubic-bezier(.12,.7,.23,1) .12s both}
+.warp-stars{position:absolute;inset:0;background:radial-gradient(2px 2px at 16% 27%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 73% 61%,#ffc6ef 45%,transparent 60%),radial-gradient(1px 1px at 44% 80%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 82% 19%,#d6a9ff 45%,transparent 60%);background-size:120px 120px,170px 170px,90px 90px,210px 210px;animation:warp-stars 1.25s ease-in both}
+.warp-portal{position:relative;width:150px;height:150px;display:grid;place-items:center;margin-bottom:6px;transform:scale(.15) rotate(-90deg);filter:drop-shadow(0 0 35px #f57fd9)}
+.warp-overlay.is-active .warp-portal{animation:portal-open 1.15s cubic-bezier(.2,.85,.2,1) both}
+.warp-portal i{position:absolute;inset:5px;border:2px solid #ffa2df;border-radius:50%;box-shadow:0 0 17px #eb6ec7,inset 0 0 18px #e77bd250}
+.warp-portal i:nth-child(2){inset:20px;border-color:#d3aaff;transform:rotateX(65deg);animation:portal-spin 1.1s linear infinite}
+.warp-portal i:nth-child(3){inset:35px;border-color:#fff0cb;transform:rotateY(65deg);animation:portal-spin 1.4s linear infinite reverse}
+.warp-portal b{color:#fff3cc;font-size:36px;text-shadow:0 0 20px #fff;animation:portal-star .7s ease-in-out infinite alternate}
+.warp-overlay p{margin:0;color:#fff0f9;font:800 22px "Syne",sans-serif;letter-spacing:.08em;text-align:center}
+.warp-overlay>span{color:#e0acd8;font:600 11px "DM Mono",monospace;letter-spacing:.16em;text-align:center}
+.landing-launching .landing-hero{animation:launch-zoom 1.2s cubic-bezier(.6,0,.85,.35) forwards;transform-origin:70% 50%}
+@keyframes nebula-drift{0%{transform:translate(-2%,1%) rotate(-5deg) scale(1)}100%{transform:translate(3%,-2%) rotate(6deg) scale(1.12)}}
+@keyframes nebula-breathe{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes cloud-drift{to{transform:translate(26px,-18px) scale(1.12)}}
+@keyframes constellation-twinkle{0%,100%{opacity:.48;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.5)}}
+@keyframes eyebrow-pulse{50%{transform:scale(1.18);box-shadow:0 0 23px #ff8fd2}}
+@keyframes hero-title-in{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes universe-arrive{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes planet-float{0%,100%{margin-top:-5px}50%{margin-top:9px}}
+@keyframes planet-glow{to{transform:scale(1.14);opacity:.74}}
+@keyframes planet-surface-glow{to{filter:hue-rotate(12deg) brightness(1.08)}}
+@keyframes planet-clouds{to{transform:translate(-13%,6%)}}
+@keyframes planet-sheen{0%,48%{transform:translateX(-110%)}72%,100%{transform:translateX(110%)}}
+@keyframes ring-turn{to{transform:rotate(341deg)}}
+@keyframes orbit-spin{to{transform:translate(-50%,-50%) rotate(338deg)}}
+@keyframes orbit-counter{to{transform:translate(-50%,-50%) rotate(-333deg)}}
+@keyframes note-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes arrow-bob{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes brand-float{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -3px;rotate:5deg}}
+@keyframes brand-orbit-spin{to{rotate:360deg}}
+@keyframes brand-pulse{0%,100%{scale:1}50%{scale:1.08}}
+@keyframes button-sheen{0%,65%{left:-35%}85%,100%{left:130%}}
+@keyframes card-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes launch-zoom{to{transform:scale(1.22);filter:brightness(1.8) blur(5px);opacity:.2}}
+@keyframes warp-expand{0%{opacity:0;transform:scale(.12)}35%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+@keyframes warp-stars{to{transform:scale(3);opacity:0}}
+@keyframes portal-open{0%{transform:scale(.15) rotate(-90deg);opacity:0}60%{transform:scale(1.13) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes portal-spin{to{rotate:360deg}}
+@keyframes portal-star{to{scale:1.35;rotate:18deg}}
+@media(max-width:900px){
+  .landing{min-height:0}.landing-hero{height:auto;min-height:calc(100svh - 88px);grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);padding-inline:28px;gap:0}
+  .hero-copy h1{font-size:clamp(43px,6.2vw,64px)}.hero-universe{min-height:450px}.hero-planet{width:min(42vw,350px);height:min(42vw,350px)}
+  .float-note{padding:10px 12px}.note-top{right:0}.note-bottom{left:0}
+}
+@media(max-width:620px){
+  .landing-header{height:70px;padding-inline:20px}.pixel-brand{font-size:17px}.pixel-brand .brand-mark{width:36px;height:36px}.header-link{font-size:10px}
+  .landing-hero{min-height:0;height:auto;max-height:none;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:68px 23px 38px}
+  .hero-copy{padding:0}.hero-eyebrow{font-size:10px;letter-spacing:.1em}
+  .hero-copy h1{font-size:clamp(42px,11vw,62px);line-height:1;margin:22px 0 18px;letter-spacing:-.07em}
+  .hero-description{font-size:17px;margin-bottom:22px}
+  .start-button{width:100%;height:58px;min-width:0;justify-content:space-between}
+  .google-signin{width:100%;margin-top:12px}.hero-note{font-size:11px}
+  .hero-universe{width:100%;min-height:390px;margin-top:14px;overflow:hidden}
+  .hero-planet{width:min(76vw,330px);height:min(76vw,330px);min-width:245px;min-height:245px;top:48%}
+  .orbit-back{width:105%;height:43%}.orbit-mid{width:120%;height:58%}.orbit-front{width:90%;height:70%}
+  .float-note{gap:8px;padding:9px 10px;border-radius:11px}.float-note b{font-size:11px}.float-note small{font-size:8px}.note-icon{width:29px;height:29px}
+  .note-top{right:0;top:12%}.note-bottom{left:0;bottom:15%}.universe-caption{left:2%;right:2%;bottom:1%;font-size:8px}
+  .mission-section{padding:77px 20px 0}.mission-heading{margin-bottom:32px}.section-eyebrow{font-size:9px;letter-spacing:.1em}
+  .mission-heading h2{font-size:clamp(31px,8vw,43px);line-height:1.1}.mission-heading p{font-size:15px}
+  .mission-cards{grid-template-columns:1fr;gap:13px}.mission-card{min-height:190px;padding:19px;border-radius:14px}.mission-card h3{font-size:20px;margin:17px 0 8px}.mission-card p{font-size:15px}
+  .section-footnote{font-size:10px;margin:24px auto 35px;padding:12px 5px;gap:9px}.footnote-orbit{width:30px;flex:none}
+  .landing-footer{gap:12px;min-height:70px;flex-wrap:wrap;padding:12px 0;font-size:8px}.landing-footer>span:nth-child(2){display:none}.landing-footer .pixel-brand{font-size:13px}
+  .warp-overlay p{font-size:18px}.warp-overlay>span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero-universe,.hero-copy h1,.mission-card,.brand-mark,.brand-mark .brand-orbit,.brand-mark .brand-spark,.planet-surface,.planet-surface:before,.planet-surface:after,.planet-glow,.planet-ring,.orbit,.float-note,.nebula,.constellation,.start-button:before,.warp-portal,.warp-portal i,.warp-overlay:before,.warp-overlay:after,.warp-stars{animation:none!important;transition:none!important}}
