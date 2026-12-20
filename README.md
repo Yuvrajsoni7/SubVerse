@@ -20,4 +20,4 @@ Analytics shows monthly and yearly equivalents, category spending, a six month e
 
 Guest data stays in browser storage. On first sign-in, if the account has no cloud workspace, SubVerse offers to import the local guest copy. Existing cloud workspaces take priority. Sync conflicts pause syncing and prompt for a choice when the page is reloaded. Export a JSON copy in Settings before resolving a conflict.
 
-The browser uses the Supabase publishable key in [cloud.js](cloud.js). Never add a secret or service-role key to frontend files. The Supabase JavaScript library loads from jsDelivr, so cloud features require an internet connection. Notification delivery remains unconnected. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged build plan.
+The browser uses the Supabase publishable key in [cloud.js](cloud.js). Never add a secret or service-role key to frontend files. The Supabase JavaScript library loads from jsDelivr, so cloud features require an internet connection. Email reminders require the separate setup in [REMINDERS_SETUP.md](REMINDERS_SETUP.md). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged build plan.

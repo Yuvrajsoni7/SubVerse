@@ -72,6 +72,17 @@
       <section class="workspace-view" data-page="renewals" hidden>
         <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Renewal Dates</h1><p>Upcoming billing dates for your active plans.</p></div><button class="primary-action" type="button" data-add>＋ Add a plan</button></div>
         <article class="workspace-panel"><div id="renewal-list"></div></article>
+        <article class="workspace-panel reminder-panel">
+          <p class="eyebrow">YOUR REMINDERS</p><h2>Custom dates</h2>
+          <p>Choose a date and a short message for an email reminder.</p>
+          <form id="reminder-form" class="reminder-form">
+            <label>Reminder message<input name="message" maxlength="120" required placeholder="e.g. Review my music plan" /></label>
+            <label>Date<input name="date" type="date" required /></label>
+            <button class="secondary-action" type="submit">Add reminder</button>
+          </form>
+          <div id="custom-reminders"></div>
+          <p class="chart-note">Email delivery requires a signed-in account and email reminders enabled in Settings.</p>
+        </article>
       </section>
 
       <section class="workspace-view" data-page="analytics" hidden>
@@ -102,6 +113,9 @@
         <div class="view-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p>Manage your workspace preferences and account.</p></div></div>
         <article class="workspace-panel settings-panel">
           <div class="setting-row"><span><b>Cloud account</b><small id="cloud-status" role="status">Checking sign-in status…</small></span><button class="secondary-action" id="cloud-action" type="button" disabled>Loading</button></div>
+          <label class="setting-row"><span><b>Email reminders</b><small>Send renewal and custom date reminders to your Google account email.</small></span><input id="setting-reminders" type="checkbox" /></label>
+          <label class="setting-row"><span><b>Remind me before renewal</b><small>One email per billing date.</small></span><select id="setting-lead"><option value="0">On the day</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">7 days before</option><option value="14">14 days before</option><option value="30">30 days before</option></select></label>
+          <label class="setting-row"><span><b>Reminder time zone</b><small>Dates use this time zone. Delivery is checked hourly.</small></span><select id="setting-timezone"></select></label>
           <label class="setting-row"><span><b>Interface sounds</b><small>Play a short sound for actions.</small></span><input id="setting-sound" type="checkbox" /></label>
           <label class="setting-row"><span><b>Workspace currency</b><small>Choose before adding plans. Amounts are never converted.</small></span><select id="setting-currency"><option value="INR">INR · ₹</option><option value="USD">USD · $</option><option value="EUR">EUR · €</option><option value="GBP">GBP · £</option></select></label>
           <div class="setting-row"><span><b>Export workspace</b><small>Download your plans and preferences as JSON.</small></span><button class="secondary-action" type="button" id="export-data">Export</button></div>

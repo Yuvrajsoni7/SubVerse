@@ -1,6 +1,13 @@
 const guestKey = "subverse.workspace.v1";
 let storageKey = guestKey;
-const defaults = { plans: [], settings: { currency: "INR", sound: true } };
+function validZone(zone) {
+  try { new Intl.DateTimeFormat("en", { timeZone: zone }).format(); return typeof zone === "string" && !!zone; }
+  catch { return false; }
+}
+const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+const defaults = { plans: [], settings: { currency: "INR", sound: true, reminders: {
+  enabled: false, lead: 3, timezone: deviceZone, custom: []
+} } };
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const views = ["overview", "plans", "renewals", "analytics", "guide", "settings"];
@@ -62,6 +69,15 @@ function loadState() {
         settings: {
           currency: saved.settings?.currency ?? defaults.settings.currency,
           sound: typeof saved.settings?.sound === "boolean" ? saved.settings.sound : defaults.settings.sound,
+          reminders: {
+            enabled: saved.settings?.reminders?.enabled === true,
+            lead: [0, 1, 3, 7, 14, 30].includes(saved.settings?.reminders?.lead) ? saved.settings.reminders.lead : 3,
+            timezone: validZone(saved.settings?.reminders?.timezone) ? saved.settings.reminders.timezone : deviceZone,
+            custom: Array.isArray(saved.settings?.reminders?.custom)
+              ? saved.settings.reminders.custom.filter((item) => item && typeof item.id === "string" &&
+                typeof item.message === "string" && item.message.length <= 120 && /^\d{4}-\d{2}-\d{2}$/.test(item.date)).slice(0, 20)
+              : [],
+          },
         },
       };
       if (!["INR", "USD", "EUR", "GBP"].includes(state.settings.currency)) state.settings.currency = "INR";
@@ -191,8 +207,26 @@ function applySettings() {
   $("#setting-sound").checked = Boolean(state.settings.sound);
   $("#setting-currency").value = state.settings.currency;
   $("#setting-currency").disabled = state.plans.length > 0;
+  const reminders = state.settings.reminders;
+  $("#setting-reminders").checked = reminders.enabled;
+  $("#setting-lead").value = String(reminders.lead);
+  const zoneSelect = $("#setting-timezone");
+  if (!zoneSelect.options.length) {
+    const zones = new Set(["UTC", deviceZone, reminders.timezone, ...(Intl.supportedValuesOf?.("timeZone") || [])]);
+    for (const zone of zones) zoneSelect.add(new Option(zone, zone));
+  }
+  if (![...zoneSelect.options].some((option) => option.value === reminders.timezone)) {
+    zoneSelect.add(new Option(reminders.timezone, reminders.timezone));
+  }
+  zoneSelect.value = reminders.timezone;
 }
-function render() { renderPlans(); renderRenewals(); renderAnalytics(); applySettings(); }
+function renderCustomReminders() {
+  const list = state.settings.reminders.custom;
+  $("#custom-reminders").innerHTML = list.length ? [...list].sort((a, b) => a.date.localeCompare(b.date))
+    .map((item) => `<div class="setting-row"><span><b>${escapeHTML(item.message)}</b><small>${escapeHTML(item.date)}</small></span><button class="text-action" type="button" data-remove-reminder="${escapeHTML(item.id)}">Remove</button></div>`).join("")
+    : '<p class="chart-note">No custom reminders yet.</p>';
+}
+function render() { renderPlans(); renderRenewals(); renderAnalytics(); applySettings(); renderCustomReminders(); }
 function showView(view) {
   currentView = views.includes(view) ? view : "overview";
   $$("[data-page]").forEach((page) => { page.hidden = page.dataset.page !== currentView; });
@@ -230,6 +264,10 @@ document.addEventListener("click", (event) => {
   if (button.dataset.view) navigate(button.dataset.view);
   else if (button.hasAttribute("data-add")) openPlan();
   else if (button.dataset.edit) openPlan(button.dataset.edit);
+  else if (button.dataset.removeReminder) {
+    state.settings.reminders.custom = state.settings.reminders.custom.filter((item) => item.id !== button.dataset.removeReminder);
+    saveState(); renderCustomReminders(); notice("Reminder removed.");
+  }
   else if (button.dataset.remove) {
     const plan = state.plans.find((item) => item.id === button.dataset.remove);
     if (plan && window.confirm(`Remove ${plan.name} from your workspace?`)) {
@@ -264,6 +302,30 @@ $("#plan-filter").addEventListener("change", renderPlans);
 $("#setting-sound").addEventListener("change", (event) => { state.settings.sound = event.target.checked; saveState(); sound(); });
 $("#setting-currency").addEventListener("change", (event) => {
   if (!state.plans.length) { state.settings.currency = event.target.value; saveState(); render(); }
+});
+$("#setting-reminders").addEventListener("change", (event) => {
+  state.settings.reminders.enabled = event.target.checked;
+  saveState();
+  notice(event.target.checked && !cloudUser ? "Sign in to receive email reminders." : "Reminder preference saved.");
+});
+$("#setting-lead").addEventListener("change", (event) => {
+  state.settings.reminders.lead = Number(event.target.value); saveState();
+});
+$("#setting-timezone").addEventListener("change", (event) => {
+  if (validZone(event.target.value)) { state.settings.reminders.timezone = event.target.value; saveState(); }
+});
+$("#reminder-form").elements.date.min = localDate(today());
+$("#reminder-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const message = form.elements.message.value.trim();
+  const date = form.elements.date.value;
+  if (!message || !date || date < localDate(today())) { notice("Enter a message and a current or future date."); return; }
+  if (state.settings.reminders.custom.length >= 20) { notice("Remove an old reminder before adding another."); return; }
+  state.settings.reminders.custom.push({
+    id: globalThis.crypto?.randomUUID?.() || `reminder-${Date.now()}-${Math.random().toString(36).slice(2)}`, message, date
+  });
+  saveState(); renderCustomReminders(); form.reset(); notice("Reminder added.");
 });
 $("#export-data").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));

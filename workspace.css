@@ -140,3 +140,8 @@
   .form-grid,.list-controls{grid-template-columns:1fr}.setting-row{flex-wrap:wrap}.forecast-column{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.intro-shell,.intro-art svg,.scene-float,.scene-bars,.scene-stars,.scene-spark,.chapter-enter,.workspace-brand ellipse,.chart-track i,.forecast-track i,.warp-overlay *,.warp-overlay:before,.warp-overlay:after{animation:none!important}}
+.reminder-panel{margin-top:18px}
+.reminder-panel h2{margin:4px 0 8px}
+.reminder-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin:18px 0}
+.reminder-form label{display:grid;gap:6px;font-weight:700}
+@media(max-width:650px){.reminder-form{grid-template-columns:1fr}}
