@@ -8,7 +8,7 @@
     <title>SubVerse — your plans, in orbit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -69,25 +69,21 @@
 
       <section class="game-app hidden" id="game-app" aria-label="SubVerse demo application">
         <div class="game-skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <aside class="game-sidebar" aria-label="World map navigation">
+        <aside class="game-sidebar" aria-label="SubVerse navigation">
           <a class="pixel-brand dashboard-brand" href="#dashboard" data-home><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="brand-orbit" cx="24" cy="24" rx="20" ry="9"/><path class="brand-spark" d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a>
-          <div class="player-card"><div class="player-avatar"><span>A</span><i>★</i></div><div><small>PLAYER ONE</small><strong>Alex Morgan</strong></div><span class="player-menu">···</span></div>
-          <div class="level-track"><div><span>EXPLORER LV. 01</span><span id="xp-label">120 / 300 XP</span></div><div class="xp-bar"><i id="xp-progress"></i></div></div>
-          <div class="nav-label">YOUR SUBVERSE</div>
+          <div class="nav-label">WORKSPACE</div>
           <nav class="game-nav">
             <button class="game-nav-item active" data-view="dashboard"><span class="nav-pixel nav-home">⌂</span><span>Overview</span><b>↵</b></button>
             <button class="game-nav-item" data-view="subscriptions"><span class="nav-pixel nav-orbit">◎</span><span>My Plans</span><em id="nav-count">08</em></button>
             <button class="game-nav-item" data-view="renewals"><span class="nav-pixel nav-gate">▦</span><span>Renewal Dates</span><i></i></button>
             <button class="game-nav-item" data-view="spending"><span class="nav-pixel nav-treasure">◈</span><span>Spending</span></button>
           </nav>
-          <div class="quest-mini"><div class="quest-mini-top"><span>DAILY CHECK-IN</span><span class="quest-flame">✦</span></div><strong>Check your next<br />renewal date</strong><div class="quest-mini-bottom"><span id="quest-reward">+25 XP</span><button id="quest-check" type="button" aria-label="Check upcoming renewal dates">→</button></div></div>
           <button class="sound-toggle sidebar-sound" data-sound-toggle type="button" aria-pressed="true"><span class="speaker-icon" aria-hidden="true">♫</span><span class="sound-label">SOUND ON</span><span class="sound-switch"><i></i></span></button>
-          <div class="sidebar-version">BUILD 0.1.0 <span>·</span> DEMO ONLY</div>
         </aside>
 
         <main class="game-main" id="dashboard">
           <header class="game-topbar">
-            <div class="world-breadcrumb"><span>HOME BASE</span><b>/</b><strong id="breadcrumb-current">OVERVIEW</strong></div>
+            <div class="world-breadcrumb"><span>SUBVERSE</span><b>/</b><strong id="breadcrumb-current">OVERVIEW</strong></div>
             <div class="topbar-game-actions"><label class="pixel-search"><span>⌕</span><input id="search-input" type="search" placeholder="Find a plan..." aria-label="Search subscriptions" /></label><button class="game-icon-btn" id="sound-mini" data-sound-toggle type="button" aria-label="Toggle sound" aria-pressed="true">♫</button><div class="online-chip"><i></i> DEMO DATA</div></div>
           </header>
 
@@ -99,10 +95,10 @@
 
             <div class="demo-banner"><span class="banner-spark">✦</span><span><b>DEMO DATA</b><small>Sample plans are fictional. Changes you make stay in this browser session.</small></span><button id="dismiss-demo" type="button" aria-label="Dismiss demo notice">×</button></div>
 
-            <section class="hud-grid" aria-label="Player stats">
-              <article class="hud-card monthly-card"><div class="hud-card-label"><span class="hud-pixel-icon">₹</span><span>ESTIMATED MONTHLY SPEND</span><span class="hud-card-code">SUMMARY 01</span></div><div class="hud-value"><small>₹</small><strong id="monthly-total">1,054</strong></div><div class="hud-card-footer"><span class="stat-up">✦</span><span><b id="active-count">8 active plans</b><small> across <span id="category-count">5</span> categories</small></span><span class="month-caption">YEARLY PLANS AVERAGED MONTHLY</span></div><div class="coin-pixel coin-pixel-one">₹</div><div class="coin-pixel coin-pixel-two">✦</div><div class="monthly-ground"></div></article>
-              <article class="hud-card projection-card"><div class="hud-card-label"><span class="hud-pixel-icon purple-icon">↗</span><span>ESTIMATED YEARLY SPEND</span><span class="hud-card-code">SUMMARY 02</span></div><div class="hud-value"><small>₹</small><strong id="annual-total">12,651</strong></div><div class="hud-card-footer"><span class="bar-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="projection-note">At current plan prices</span></div><div class="projection-star">✦</div></article>
-              <article class="hud-card portal-card"><div class="hud-card-label"><span class="hud-pixel-icon coral-icon">◷</span><span>RENEWALS IN 7 DAYS</span><span class="hud-card-code">SUMMARY 03</span></div><div class="portal-number"><strong id="renewal-count">3</strong><small>plans due soon</small></div><div class="hud-card-footer"><span class="portal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="pixel-text-button" data-view="renewals">VIEW DATES <b>→</b></button></div></article>
+            <section class="hud-grid" aria-label="Subscription summary">
+              <article class="hud-card monthly-card"><div class="hud-card-label"><span class="hud-pixel-icon" aria-hidden="true">₹</span><span>Estimated monthly spend</span></div><div class="hud-value"><small>₹</small><strong id="monthly-total">1,054</strong></div><div class="hud-card-footer"><span><b id="active-count">8 active plans</b><small> across <span id="category-count">5</span> categories</small></span><span class="month-caption">Billing cycles averaged monthly</span></div></article>
+              <article class="hud-card projection-card"><div class="hud-card-label"><span class="hud-pixel-icon purple-icon" aria-hidden="true">↗</span><span>Estimated yearly spend</span></div><div class="hud-value"><small>₹</small><strong id="annual-total">12,651</strong></div><div class="hud-card-footer"><span class="projection-note">At current plan prices</span></div></article>
+              <article class="hud-card portal-card"><div class="hud-card-label"><span class="hud-pixel-icon coral-icon" aria-hidden="true">◷</span><span>Renewals in 7 days</span></div><div class="portal-number"><strong id="renewal-count">3</strong><small>plans due soon</small></div><div class="hud-card-footer"><button class="pixel-text-button" data-view="renewals">View dates <b>→</b></button></div></article>
             </section>
 
             <section class="play-grid">
@@ -119,13 +115,11 @@
                   <div class="portal-list" id="renewal-list"></div>
                   <button class="portal-calendar" data-view="renewals"><span>▦</span> VIEW RENEWAL SCHEDULE <b>→</b></button>
                 </article>
-                <article class="quest-card category-card" id="spending-section">
-                  <div class="quest-bg-moon" aria-hidden="true"></div><div class="quest-card-top"><span class="quest-icon">✦</span><span>SPENDING ANALYTICS</span><span class="quest-card-stars">✧ ✦</span></div>
-                  <div class="quest-title">SPEND BY<br />CATEGORY</div>
+                <article class="pixel-panel category-panel" id="spending-section">
+                  <div class="pixel-panel-head"><div><div class="panel-kicker">SPENDING ANALYTICS</div><h2>SPEND BY CATEGORY</h2></div></div>
                   <div class="category-breakdown" id="category-breakdown" aria-label="Estimated monthly spend by subscription category"></div>
-                  <div class="quest-bottom"><span>MONTHLY EQUIVALENT · SAMPLE DATA</span><span class="quest-pixel-heart">♥</span></div>
+                  <div class="category-caption">Estimated monthly cost</div>
                 </article>
-                <div class="achievement-card"><div class="achievement-badge">★</div><div><span>PLAN SUMMARY</span><strong><b id="collection-count">08</b> PLANS TRACKED</strong><small>Details entered and managed by you.</small></div><span class="achievement-arrow">›</span></div>
               </aside>
             </section>
             <footer class="game-footer"><span>SUBVERSE <b>×</b> YOUR SUBSCRIPTIONS, CLEARER.</span><span><i></i> FICTIONAL DEMO DATA</span></footer>

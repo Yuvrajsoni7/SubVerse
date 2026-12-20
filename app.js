@@ -29,8 +29,6 @@ const dateParts = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "sho
 let soundEnabled = true;
 let soundContext;
 let activeView = "dashboard";
-let playerXp = 120;
-let questComplete = false;
 let launching = false;
 
 function monthlyEquivalent(item) {
@@ -94,13 +92,7 @@ function render() {
   document.querySelector("#category-count").textContent = new Set(activePlans.map((item) => item.category)).size;
   document.querySelector("#nav-count").textContent = String(subscriptions.length).padStart(2, "0");
   document.querySelector("#list-count").textContent = String(subscriptions.length).padStart(2, "0");
-  document.querySelector("#collection-count").textContent = String(subscriptions.length).padStart(2, "0");
   document.querySelector("#renewal-count").textContent = soon.length;
-  const largest = [...activePlans].sort((a, b) => monthlyEquivalent(b) - monthlyEquivalent(a))[0];
-  if (largest) {
-    document.querySelector("#largest-service").textContent = largest.name;
-    document.querySelector("#largest-price").textContent = `₹${money.format(Math.round(monthlyEquivalent(largest)))}`;
-  }
   renderPortals();
 }
 
@@ -137,11 +129,6 @@ function toast(message) {
   document.querySelector(".toast")?.remove();
   const item = document.createElement("div"); item.className = "toast"; item.setAttribute("role", "status"); item.textContent = message;
   document.body.append(item); window.setTimeout(() => item.remove(), 2700);
-}
-function updateXp(amount) {
-  playerXp = Math.min(300, playerXp + amount);
-  document.querySelector("#xp-label").textContent = `${playerXp} / 300 XP`;
-  document.querySelector("#xp-progress").style.width = `${(playerXp / 300) * 100}%`;
 }
 function openWorld() {
   if (launching) return;
@@ -220,19 +207,6 @@ if (window.matchMedia("(pointer: fine)").matches) {
 document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
 document.querySelectorAll("[data-sound-toggle]").forEach((button) => button.addEventListener("click", () => setSound(!soundEnabled)));
 document.querySelectorAll("[data-home]").forEach((button) => button.addEventListener("click", () => setView("dashboard")));
-document.querySelector("#quest-check").addEventListener("click", () => {
-  setView("renewals");
-  if (!questComplete) {
-    questComplete = true;
-    updateXp(25);
-    document.querySelector("#quest-reward").textContent = "✓ DONE";
-    document.querySelector(".quest-mini>strong").innerHTML = "Renewal dates<br />checked!";
-    toast("Daily quest complete! +25 XP");
-    sfx("success");
-  } else {
-    toast("Quest complete. Your renewal dates are ready to view.");
-  }
-});
 searchInput.addEventListener("input", render);
 categoryFilter.addEventListener("change", render);
 document.querySelector("#dismiss-demo").addEventListener("click", (event) => { event.currentTarget.closest(".demo-banner").remove(); sfx(); });
@@ -246,16 +220,16 @@ form.addEventListener("submit", (event) => {
   const data = new FormData(form); const name = String(data.get("name")).trim();
   if (subscriptions.some((item) => item.name.toLowerCase() === name.toLowerCase())) { toast("That subscription is already on your list."); sfx(); return; }
   subscriptions.push({ name, plan: String(data.get("plan") || "Subscription plan").trim(), price: Number(data.get("price")), interval: String(data.get("interval")), category: String(data.get("category")), renewal: String(data.get("renewal")), startDate: String(data.get("startDate") || ""), endDate: String(data.get("endDate") || ""), status: String(data.get("status")), autoRenew: String(data.get("autoRenew")), reminderDays: Number(data.get("reminderDays")), reminderChannel: String(data.get("reminderChannel")), paymentMethod: String(data.get("paymentMethod") || ""), notes: String(data.get("notes") || ""), icon: name.slice(0, 1).toUpperCase(), color: "#342c50", ink: "#d7b9ff" });
-  dialog.close(); setView("subscriptions"); render(); updateXp(25); toast(`${name} added to your plans. +25 XP`); sfx("success");
+  dialog.close(); setView("subscriptions"); render(); toast(`${name} added to your plans.`); sfx("success");
 });
 list.addEventListener("click", (event) => {
   const button = event.target.closest("[data-remove]"); if (!button) return;
   const name = button.dataset.remove; const index = subscriptions.findIndex((item) => item.name === name);
-  if (index >= 0) { subscriptions.splice(index, 1); render(); toast(`${name} removed from your plans.`); updateXp(0); sfx("tap"); }
+  if (index >= 0) { subscriptions.splice(index, 1); render(); toast(`${name} removed from your plans.`); sfx("tap"); }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && document.querySelector("#landing").isConnected && !document.querySelector("#landing").classList.contains("hidden") && !event.target.matches("button,a,input,select")) { event.preventDefault(); openWorld(); }
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); if (document.querySelector("#game-app").classList.contains("hidden")) openWorld(); window.setTimeout(() => searchInput.focus(), 280); }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); if (document.querySelector("#game-app").classList.contains("hidden")) { openWorld(); window.setTimeout(() => searchInput.focus(), 1400); } else searchInput.focus(); }
 });
 
 // A tiny Web Audio synth gives clicks a soft, retro UI chirp without external sound files.
