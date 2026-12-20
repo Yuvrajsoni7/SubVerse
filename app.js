@@ -35,10 +35,10 @@ function playInterfaceSound() {
     const gain = audio.createGain();
     oscillator.type = "sine";
     oscillator.frequency.value = 540;
-    gain.gain.setValueAtTime(.035, audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .07);
+    gain.gain.setValueAtTime(.08, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .09);
     oscillator.connect(gain); gain.connect(audio.destination);
-    oscillator.start(); oscillator.stop(audio.currentTime + .08);
+    oscillator.start(); oscillator.stop(audio.currentTime + .1);
   } catch { /* Sound is optional when browser audio is unavailable. */ }
 }
 
@@ -99,7 +99,7 @@ document.querySelector("#google-signin").addEventListener("click", () => {
   toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 3500);
 });
 document.addEventListener("click", (event) => {
-  if (event.target.closest("button")) playInterfaceSound();
+  if (event.target.closest("button,a,select")) playInterfaceSound();
 });
 
 const canvas = document.querySelector("#star-canvas");

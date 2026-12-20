@@ -9,8 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="effects.css" />
   </head>
   <body class="workspace-page">
+    <div class="workspace-atmosphere" aria-hidden="true"><i class="atmosphere-cloud cloud-pink"></i><i class="atmosphere-cloud cloud-purple"></i><i class="atmosphere-stars"></i></div>
     <header class="workspace-header">
       <div class="workspace-bar">
         <a class="workspace-brand" href="index.html" aria-label="SubVerse home"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="9"/><path d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a>
@@ -28,7 +30,26 @@
     <main class="workspace-main">
       <div class="storage-notice" id="storage-notice" role="status" hidden></div>
       <section class="workspace-view" data-page="overview">
-        <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Overview</h1><p>Keep your subscriptions and upcoming payments in one place.</p></div><button class="primary-action" type="button" data-add>＋ Add a plan</button></div>
+        <div class="view-heading overview-heading">
+          <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Overview</h1><p>Keep your subscriptions and upcoming payments in one place.</p></div>
+          <div class="overview-orbit" aria-hidden="true">
+            <svg viewBox="0 0 200 150">
+              <defs>
+                <radialGradient id="overview-planet-fill" cx="30%" cy="22%" r="82%"><stop stop-color="#ffe0f3"/><stop offset=".3" stop-color="#f18fce"/><stop offset=".7" stop-color="#9e58c9"/><stop offset="1" stop-color="#4d2c83"/></radialGradient>
+                <clipPath id="overview-planet-clip"><circle cx="100" cy="76" r="42"/></clipPath>
+              </defs>
+              <g class="orbit-sparkles" fill="#ffc0e7"><path d="M31 23h3v-5h3v5h5v3h-5v5h-3v-5h-3zM161 113h3v-4h3v4h4v3h-4v4h-3v-4h-3z"/><rect x="145" y="18" width="4" height="4"/><rect x="22" y="114" width="3" height="3"/></g>
+              <path class="orbit-line" d="M26 103C30 84 72 51 118 44C155 38 181 42 174 55C162 78 118 101 74 111C38 118 22 114 26 103Z" fill="none" stroke="#d5a1e5" stroke-width="2"/>
+              <g class="orbit-planet">
+                <circle cx="100" cy="76" r="42" fill="url(#overview-planet-fill)"/>
+                <g clip-path="url(#overview-planet-clip)" fill="none" stroke="#ffcee8" stroke-opacity=".38" stroke-width="5"><path d="M48 66Q90 42 148 57M47 80Q91 58 148 70M49 98Q93 78 148 83M63 111Q100 91 148 100"/></g>
+              </g>
+              <path d="M26 103C22 114 38 118 74 111C118 101 162 78 174 55" fill="none" stroke="#ffc3e7" stroke-width="2.5"/>
+              <circle class="orbit-moon" r="4" fill="#ffe4a7"/>
+            </svg>
+          </div>
+          <button class="primary-action" type="button" data-add>＋ Add a plan</button>
+        </div>
         <div class="summary-grid">
           <article class="summary-tile"><span>Estimated monthly spend</span><strong id="overview-monthly"></strong><small>Billing cycles averaged monthly</small></article>
           <article class="summary-tile"><span>Estimated yearly spend</span><strong id="overview-yearly"></strong><small>At current plan prices</small></article>
@@ -101,5 +122,6 @@
     </dialog>
     <div class="app-toast" id="workspace-toast" role="status" hidden></div>
     <script src="workspace.js"></script>
+    <script src="effects.js"></script>
   </body>
 </html>

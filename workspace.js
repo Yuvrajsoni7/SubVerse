@@ -51,10 +51,10 @@ function sound() {
     const gain = audio.createGain();
     oscillator.type = "sine";
     oscillator.frequency.value = 540;
-    gain.gain.setValueAtTime(.035, audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .07);
+    gain.gain.setValueAtTime(.08, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .09);
     oscillator.connect(gain); gain.connect(audio.destination);
-    oscillator.start(); oscillator.stop(audio.currentTime + .08);
+    oscillator.start(); oscillator.stop(audio.currentTime + .1);
   } catch { /* Sound is optional. */ }
 }
 function escapeHTML(value) {
@@ -181,7 +181,10 @@ function openPlan(id = null) {
 }
 document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
+  if (!button) {
+    if (event.target.closest("a,select")) sound();
+    return;
+  }
   if (button.dataset.view) navigate(button.dataset.view);
   else if (button.hasAttribute("data-add")) openPlan();
   else if (button.dataset.edit) openPlan(button.dataset.edit);
