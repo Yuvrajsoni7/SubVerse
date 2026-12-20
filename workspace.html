@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171124" />
+    <title>Workspace · SubVerse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="workspace-page">
+    <header class="workspace-header">
+      <div class="workspace-bar">
+        <a class="workspace-brand" href="index.html" aria-label="SubVerse home"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="20" ry="9"/><path d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a>
+        <nav class="workspace-nav" aria-label="Workspace navigation">
+          <button type="button" data-view="overview"><span aria-hidden="true">⌂</span> Overview</button>
+          <button type="button" data-view="plans"><span aria-hidden="true">◎</span> My Plans</button>
+          <button type="button" data-view="renewals"><span aria-hidden="true">▦</span> Renewal Dates</button>
+          <button type="button" data-view="analytics"><span aria-hidden="true">◈</span> Analytics</button>
+          <button type="button" data-view="guide"><span aria-hidden="true">▤</span> How to Operate</button>
+          <button type="button" data-view="settings"><span aria-hidden="true">⚙</span> Settings</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="workspace-main">
+      <div class="storage-notice" id="storage-notice" role="status" hidden></div>
+      <section class="workspace-view" data-page="overview">
+        <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Overview</h1><p>Keep your subscriptions and upcoming payments in one place.</p></div><button class="primary-action" type="button" data-add>＋ Add a plan</button></div>
+        <div class="summary-grid">
+          <article class="summary-tile"><span>Estimated monthly spend</span><strong id="overview-monthly"></strong><small>Billing cycles averaged monthly</small></article>
+          <article class="summary-tile"><span>Estimated yearly spend</span><strong id="overview-yearly"></strong><small>At current plan prices</small></article>
+          <article class="summary-tile"><span>Renewals in 7 days</span><strong id="overview-due"></strong><button class="text-action" type="button" data-view="renewals">View dates →</button></article>
+        </div>
+        <div class="overview-grid">
+          <article class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PLANS</p><h2>Recent plans</h2></div><button class="text-action" type="button" data-view="plans">All plans →</button></div><div id="overview-plans"></div></article>
+          <article class="workspace-panel analytics-link"><div class="pixel-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="eyebrow">ANALYTICS</p><h2>Explore your spending</h2><p>See category totals, usage estimates and a forecast from your plans.</p><button class="secondary-action" type="button" data-view="analytics">Open analytics →</button></article>
+        </div>
+      </section>
+
+      <section class="workspace-view" data-page="plans" hidden>
+        <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>My Plans</h1><p>Add and update the subscriptions you want to track.</p></div><button class="primary-action" type="button" data-add>＋ Add a plan</button></div>
+        <div class="workspace-panel">
+          <div class="list-controls"><label>Search <input id="plan-search" type="search" placeholder="Find a plan" /></label><label>Category <select id="plan-filter"><option value="all">All categories</option><option>Entertainment</option><option>Music</option><option>Productivity</option><option>Storage</option><option>Learning</option><option>Other</option></select></label></div>
+          <div id="plan-list"></div>
+        </div>
+      </section>
+
+      <section class="workspace-view" data-page="renewals" hidden>
+        <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Renewal Dates</h1><p>Upcoming billing dates for your active plans.</p></div><button class="primary-action" type="button" data-add>＋ Add a plan</button></div>
+        <article class="workspace-panel"><div id="renewal-list"></div></article>
+      </section>
+
+      <section class="workspace-view" data-page="analytics" hidden>
+        <div class="view-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Analytics</h1><p>Understand your recurring costs and the usage you record.</p></div><button class="secondary-action" type="button" data-view="plans">Manage plans →</button></div>
+        <div class="summary-grid">
+          <article class="summary-tile"><span>Monthly equivalent</span><strong id="analytics-monthly"></strong><small>Active plans only</small></article>
+          <article class="summary-tile"><span>Yearly equivalent</span><strong id="analytics-yearly"></strong><small>Monthly equivalent × 12</small></article>
+          <article class="summary-tile"><span>Plan seats</span><strong id="analytics-seats"></strong><small>Sum of seats, not unique people</small></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">BREAKDOWN</p><h2>Spend by category</h2></div></div><div id="category-chart" class="category-chart"></div></article>
+          <article class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">ESTIMATE</p><h2>Upcoming costs</h2></div></div><div id="forecast-chart" class="forecast-chart" aria-label="Projected billing costs over the next six months"></div><p class="chart-note">Based on active plans and their billing dates. Actual charges may differ.</p></article>
+          <article class="workspace-panel analytics-wide"><div class="panel-heading"><div><p class="eyebrow">USAGE</p><h2>Cost per use</h2></div></div><div id="usage-list"></div><p class="chart-note">Uses per month are estimates you enter. Plans without usage data are excluded.</p></article>
+        </div>
+      </section>
+
+      <section class="workspace-view" data-page="guide" hidden>
+        <div class="view-heading"><div><p class="eyebrow">HELP</p><h1>How to Operate</h1><p>Everything you need to use SubVerse.</p></div><a class="secondary-action" href="index.html?guide=1">Replay animated guide →</a></div>
+        <div class="guide-list">
+          <article class="workspace-panel"><span class="guide-number">01</span><div><h2>Add a plan</h2><p>Choose Add a plan. Enter the service, price, billing cycle and next billing date. Add seats and monthly uses if you know them.</p></div></article>
+          <article class="workspace-panel"><span class="guide-number">02</span><div><h2>Manage your plans</h2><p>Open My Plans to search, filter, edit or remove a plan. Paused and cancelled plans are excluded from spending estimates.</p></div></article>
+          <article class="workspace-panel"><span class="guide-number">03</span><div><h2>Review dates and analytics</h2><p>Renewal Dates lists upcoming payments. Analytics shows monthly equivalents, category totals, estimated upcoming charges and cost per use.</p></div></article>
+          <article class="workspace-panel"><span class="guide-number">04</span><div><h2>Manage settings</h2><p>Choose sound and motion preferences, set your currency before adding plans, and export a copy of your workspace. Data is stored in this browser.</p></div></article>
+        </div>
+      </section>
+
+      <section class="workspace-view" data-page="settings" hidden>
+        <div class="view-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p>Manage your workspace preferences and local data.</p></div></div>
+        <article class="workspace-panel settings-panel">
+          <label class="setting-row"><span><b>Interface sounds</b><small>Play a short sound for actions.</small></span><input id="setting-sound" type="checkbox" /></label>
+          <label class="setting-row"><span><b>Reduce motion</b><small>Turn off decorative animations.</small></span><input id="setting-motion" type="checkbox" /></label>
+          <label class="setting-row"><span><b>Workspace currency</b><small>Choose before adding plans. Amounts are never converted.</small></span><select id="setting-currency"><option value="INR">INR · ₹</option><option value="USD">USD · $</option><option value="EUR">EUR · €</option><option value="GBP">GBP · £</option></select></label>
+          <div class="setting-row"><span><b>Export workspace</b><small>Download your plans and preferences as JSON.</small></span><button class="secondary-action" type="button" id="export-data">Export</button></div>
+        </article>
+      </section>
+    </main>
+    <dialog class="plan-dialog" id="plan-dialog" aria-labelledby="plan-dialog-title">
+      <form id="plan-form">
+        <div class="dialog-heading"><div><p class="eyebrow">PLAN DETAILS</p><h2 id="plan-dialog-title">Add a plan</h2></div><button class="close-action" id="close-plan" type="button" aria-label="Close">×</button></div>
+        <label>Service name<input name="name" required maxlength="60" placeholder="e.g. Spotify" /></label>
+        <label>Plan name<input name="tier" maxlength="60" placeholder="e.g. Individual" /></label>
+        <div class="form-grid"><label>Price per billing cycle<input name="price" type="number" min="0" step="0.01" required /></label><label>Billing cycle<select name="interval"><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select></label></div>
+        <div class="form-grid"><label>Category<select name="category"><option>Entertainment</option><option>Music</option><option>Productivity</option><option>Storage</option><option>Learning</option><option>Other</option></select></label><label>Next billing date<input name="renewal" type="date" required /></label></div>
+        <div class="form-grid"><label>Plan status<select name="status"><option value="active">Active</option><option value="paused">Paused</option><option value="cancelled">Cancelled</option></select></label><label>Auto-renewal<select name="autoRenew"><option value="unknown">Not sure</option><option value="on">Automatic</option><option value="off">Manual</option></select></label></div>
+        <div class="form-grid"><label>Seats on plan<input name="seats" type="number" min="1" max="10000" step="1" value="1" required /></label><label>Uses per month <small>Optional</small><input name="uses" type="number" min="0" max="1000000" step="1" placeholder="Your estimate" /></label></div>
+        <label>Notes <small>Optional</small><textarea name="notes" maxlength="300" placeholder="Avoid passwords and card details"></textarea></label>
+        <div class="dialog-actions"><button class="secondary-action" id="cancel-plan" type="button">Cancel</button><button class="primary-action" type="submit">Save plan</button></div>
+      </form>
+    </dialog>
+    <div class="app-toast" id="workspace-toast" role="status" hidden></div>
+    <script src="workspace.js"></script>
+  </body>
+</html>

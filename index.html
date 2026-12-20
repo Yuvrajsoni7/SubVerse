@@ -8,8 +8,9 @@
     <title>SubVerse — your plans, in orbit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="workspace.css" />
   </head>
   <body>
     <div class="site-shell">
@@ -59,92 +60,33 @@
           </div>
           <div class="mission-cards">
             <article class="mission-card card-renew"><div class="mission-card-top"><span>01 / COLLECT</span><span class="mini-sprite sprite-clock">◷</span></div><h3>Your plans, your way</h3><p>Add subscriptions yourself and keep the details that matter close.</p><div class="card-decoration orbit-stamp">01 <i>✦</i></div></article>
-            <article class="mission-card card-spend"><div class="mission-card-top"><span>02 / SEE CLEARLY</span><span class="mini-sprite sprite-coin">₹</span></div><h3>Know where it goes</h3><p>See your recurring spend and spot which plans make up the total.</p><div class="card-decoration spend-stamp">₹ <i>↗</i></div></article>
-            <article class="mission-card card-choose"><div class="mission-card-top"><span>03 / STAY READY</span><span class="mini-sprite sprite-star">✦</span></div><h3>Catch dates early</h3><p>Keep renewal dates visible and set the reminder preferences you want.</p><div class="card-decoration date-stamp">JUL <i>12</i></div></article>
+            <article class="mission-card card-spend"><div class="mission-card-top"><span>02 / SEE CLEARLY</span><span class="mini-sprite sprite-coin">₹</span></div><h3>Know where it goes</h3><p>See spending, usage and future costs in the analytics workspace.</p><button class="feature-link" type="button" data-start="analytics">Explore analytics →</button><div class="card-decoration spend-stamp">₹ <i>↗</i></div></article>
+            <article class="mission-card card-choose"><div class="mission-card-top"><span>03 / STAY READY</span><span class="mini-sprite sprite-star">✦</span></div><h3>Catch dates early</h3><p>Review upcoming billing dates and update your plans when they change.</p><div class="card-decoration date-stamp">JUL <i>12</i></div></article>
           </div>
           <div class="section-footnote"><span class="footnote-star">✧</span><span>NO PROVIDER CONNECTIONS.<br /><b>JUST THE PLANS YOU ADD.</b></span><span class="footnote-orbit" aria-hidden="true"></span></div>
         </div>
-        <footer class="landing-footer"><a class="pixel-brand small-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="brand-orbit" cx="24" cy="24" rx="20" ry="9"/><path class="brand-spark" d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a><span>A LITTLE SPACE FOR YOUR PLANS.</span><span>© SUBVERSE · DEMO</span></footer>
+        <footer class="landing-footer"><a class="pixel-brand small-brand" href="#top"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="brand-orbit" cx="24" cy="24" rx="20" ry="9"/><path class="brand-spark" d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a><span>A LITTLE SPACE FOR YOUR PLANS.</span><span>© SUBVERSE</span></footer>
       </section>
 
-      <section class="game-app hidden" id="game-app" aria-label="SubVerse demo application">
-        <div class="game-skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <aside class="game-sidebar" aria-label="SubVerse navigation">
-          <a class="pixel-brand dashboard-brand" href="#dashboard" data-home><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="brand-orbit" cx="24" cy="24" rx="20" ry="9"/><path class="brand-spark" d="M24 5 27 19 41 24 27 28 24 43 20 28 7 24 20 19Z"/><circle cx="24" cy="24" r="4"/></svg><span>SUBVERSE</span></a>
-          <div class="nav-label">WORKSPACE</div>
-          <nav class="game-nav">
-            <button class="game-nav-item active" data-view="dashboard"><span class="nav-pixel nav-home">⌂</span><span>Overview</span><b>↵</b></button>
-            <button class="game-nav-item" data-view="subscriptions"><span class="nav-pixel nav-orbit">◎</span><span>My Plans</span><em id="nav-count">08</em></button>
-            <button class="game-nav-item" data-view="renewals"><span class="nav-pixel nav-gate">▦</span><span>Renewal Dates</span><i></i></button>
-            <button class="game-nav-item" data-view="spending"><span class="nav-pixel nav-treasure">◈</span><span>Spending</span></button>
-          </nav>
-          <button class="sound-toggle sidebar-sound" data-sound-toggle type="button" aria-pressed="true"><span class="speaker-icon" aria-hidden="true">♫</span><span class="sound-label">SOUND ON</span><span class="sound-switch"><i></i></span></button>
-        </aside>
-
-        <main class="game-main" id="dashboard">
-          <header class="game-topbar">
-            <div class="world-breadcrumb"><span>SUBVERSE</span><b>/</b><strong id="breadcrumb-current">OVERVIEW</strong></div>
-            <div class="topbar-game-actions"><label class="pixel-search"><span>⌕</span><input id="search-input" type="search" placeholder="Find a plan..." aria-label="Search subscriptions" /></label><button class="game-icon-btn" id="sound-mini" data-sound-toggle type="button" aria-label="Toggle sound" aria-pressed="true">♫</button><div class="online-chip"><i></i> DEMO DATA</div></div>
-          </header>
-
-          <div class="game-content">
-            <div class="game-welcome">
-              <div><div class="level-kicker"><span class="kicker-star">✦</span> YOUR SPACE <span class="kicker-slash">/</span> PLAN OVERVIEW</div><h1 id="page-title">YOUR PLANS,<br /><span>ALL IN ONE PLACE.</span></h1><p id="page-intro">Add a plan, keep its details current, and see what’s coming up.</p></div>
-              <button class="pixel-button add-button" id="add-subscription" type="button"><span>＋</span> ADD A PLAN</button>
-            </div>
-
-            <div class="demo-banner"><span class="banner-spark">✦</span><span><b>DEMO DATA</b><small>Sample plans are fictional. Changes you make stay in this browser session.</small></span><button id="dismiss-demo" type="button" aria-label="Dismiss demo notice">×</button></div>
-
-            <section class="hud-grid" aria-label="Subscription summary">
-              <article class="hud-card monthly-card"><div class="hud-card-label"><span class="hud-pixel-icon" aria-hidden="true">₹</span><span>Estimated monthly spend</span></div><div class="hud-value"><small>₹</small><strong id="monthly-total">1,054</strong></div><div class="hud-card-footer"><span><b id="active-count">8 active plans</b><small> across <span id="category-count">5</span> categories</small></span><span class="month-caption">Billing cycles averaged monthly</span></div></article>
-              <article class="hud-card projection-card"><div class="hud-card-label"><span class="hud-pixel-icon purple-icon" aria-hidden="true">↗</span><span>Estimated yearly spend</span></div><div class="hud-value"><small>₹</small><strong id="annual-total">12,651</strong></div><div class="hud-card-footer"><span class="projection-note">At current plan prices</span></div></article>
-              <article class="hud-card portal-card"><div class="hud-card-label"><span class="hud-pixel-icon coral-icon" aria-hidden="true">◷</span><span>Renewals in 7 days</span></div><div class="portal-number"><strong id="renewal-count">3</strong><small>plans due soon</small></div><div class="hud-card-footer"><button class="pixel-text-button" data-view="renewals">View dates <b>→</b></button></div></article>
-            </section>
-
-            <section class="play-grid">
-              <article class="pixel-panel planets-panel" id="subscriptions-section">
-                <div class="pixel-panel-head"><div><div class="panel-kicker">YOUR SUBSCRIPTION LIST</div><h2>YOUR PLANS <span id="list-count">08</span></h2></div><div class="inventory-controls"><label class="pixel-select"><span>⌄</span><select id="category-filter" aria-label="Filter by category"><option value="all">ALL CATEGORIES</option><option value="Entertainment">ENTERTAINMENT</option><option value="Music">MUSIC</option><option value="Productivity">PRODUCTIVITY</option><option value="Storage">STORAGE</option><option value="Learning">LEARNING</option><option value="Other">OTHER</option></select></label><button class="pixel-text-button" data-view="subscriptions">VIEW ALL <b>↗</b></button></div></div>
-                <div class="planet-list" id="subscription-list" aria-live="polite"></div>
-                <div class="empty-state hidden" id="empty-state"><span class="empty-sprite">☄</span><strong>NO PLANS FOUND</strong><span>Try a different search, or add a subscription to your list.</span></div>
-                <div class="inventory-foot"><span><i></i> FICTIONAL SAMPLE RECORDS</span><span>USE ADD A PLAN TO START</span></div>
-              </article>
-
-              <aside class="game-right-column">
-                <article class="pixel-panel portal-panel" id="renewals-section">
-                  <div class="pixel-panel-head compact-head"><div><div class="panel-kicker">YOUR NEXT PAYMENTS</div><h2>UPCOMING RENEWALS</h2></div><button class="pixel-icon-button" data-view="renewals" aria-label="See all upcoming renewals">↗</button></div>
-                  <div class="portal-list" id="renewal-list"></div>
-                  <button class="portal-calendar" data-view="renewals"><span>▦</span> VIEW RENEWAL SCHEDULE <b>→</b></button>
-                </article>
-                <article class="pixel-panel category-panel" id="spending-section">
-                  <div class="pixel-panel-head"><div><div class="panel-kicker">SPENDING ANALYTICS</div><h2>SPEND BY CATEGORY</h2></div></div>
-                  <div class="category-breakdown" id="category-breakdown" aria-label="Estimated monthly spend by subscription category"></div>
-                  <div class="category-caption">Estimated monthly cost</div>
-                </article>
-              </aside>
-            </section>
-            <footer class="game-footer"><span>SUBVERSE <b>×</b> YOUR SUBSCRIPTIONS, CLEARER.</span><span><i></i> FICTIONAL DEMO DATA</span></footer>
-          </div>
-        </main>
-      </section>
-      <div class="warp-overlay" id="warp-overlay" aria-hidden="true"><div class="warp-stars" aria-hidden="true"></div><div class="warp-portal"><i></i><i></i><i></i><b>✦</b></div><p>ENTERING YOUR SUBVERSE</p><span>GETTING YOUR PLANS IN ORBIT</span></div>
     </div>
-
-    <dialog class="pixel-dialog" id="subscription-dialog" aria-labelledby="dialog-title">
-      <form id="subscription-form" method="dialog">
-        <div class="dialog-head"><div><span class="panel-kicker">PLAN DETAILS</span><h2 id="dialog-title">ADD A SUBSCRIPTION</h2></div><button class="dialog-close" type="button" id="close-dialog" aria-label="Close">×</button></div>
-        <p class="dialog-copy">Enter what you know now. Update these details whenever your plan changes. This demo keeps changes in browser memory and does not send reminders. Never enter card numbers, passwords, or account sign-in details.</p>
-        <label class="form-field">SERVICE NAME<input name="name" required maxlength="40" placeholder="e.g. Spotify" /></label>
-        <label class="form-field">PLAN OR TIER<input name="plan" maxlength="60" placeholder="e.g. Premium Individual" /></label>
-        <div class="form-row"><label class="form-field">PRICE · ₹<input name="price" required type="number" min="1" step="1" placeholder="149" /></label><label class="form-field">BILLING CYCLE<select name="interval"><option value="month">MONTHLY</option><option value="quarter">QUARTERLY</option><option value="year">YEARLY</option></select></label></div>
-        <div class="form-row"><label class="form-field">CATEGORY<select name="category"><option>Entertainment</option><option>Music</option><option>Productivity</option><option>Storage</option><option>Learning</option><option>Other</option></select></label><label class="form-field">NEXT BILLING DATE<input name="renewal" required type="date" /></label></div>
-        <div class="form-row"><label class="form-field">PLAN START DATE <span class="optional-label">OPTIONAL</span><input name="startDate" type="date" /></label><label class="form-field">ACCESS ENDS <span class="optional-label">OPTIONAL</span><input name="endDate" type="date" /></label></div>
-        <div class="form-row"><label class="form-field">PLAN STATUS<select name="status"><option value="active">ACTIVE</option><option value="paused">PAUSED</option><option value="cancelled">CANCELLED</option></select></label><label class="form-field">AUTO-RENEWAL<select name="autoRenew"><option value="unknown">NOT SURE</option><option value="on">YES, AUTOMATIC</option><option value="off">NO, MANUAL</option></select></label></div>
-        <div class="form-row"><label class="form-field">REMIND ME<select name="reminderDays"><option value="1">1 DAY BEFORE</option><option value="3" selected>3 DAYS BEFORE</option><option value="7">7 DAYS BEFORE</option><option value="0">NO REMINDER</option></select></label><label class="form-field">REMINDER CHANNEL<select name="reminderChannel"><option value="email">EMAIL</option><option value="in-app">IN-APP</option><option value="sms">TEXT MESSAGE</option><option value="both">EMAIL + TEXT</option></select></label></div>
-        <label class="form-field">PAYMENT METHOD <span class="optional-label">OPTIONAL</span><input name="paymentMethod" maxlength="40" placeholder="e.g. UPI, card, app store" /></label>
-        <label class="form-field">NOTES <span class="optional-label">OPTIONAL</span><textarea name="notes" maxlength="240" placeholder="Anything you want to remember about this plan"></textarea></label>
-        <div class="dialog-actions"><button class="pixel-cancel" type="button" id="cancel-dialog">CANCEL</button><button class="pixel-button" type="submit">SAVE SUBSCRIPTION <span>→</span></button></div>
-      </form>
+    <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
+      <div class="intro-shell">
+        <div class="intro-top"><span class="intro-brand">✦ &nbsp; SUBVERSE GUIDE</span><button class="intro-skip" type="button" id="intro-skip">Skip guide →</button></div>
+        <div class="intro-body">
+          <div class="intro-art" id="intro-art" aria-hidden="true"></div>
+          <div class="intro-copy" aria-live="polite">
+            <div class="intro-chapter" id="intro-chapter"></div>
+            <h2 id="intro-title"></h2>
+            <p id="intro-description"></p>
+          </div>
+        </div>
+        <div class="intro-controls">
+          <div class="intro-dots" id="intro-dots" aria-label="Guide progress"></div>
+          <div class="intro-actions"><button class="secondary-action" id="intro-back" type="button">Back</button><button class="primary-action" id="intro-next" type="button">Next chapter →</button></div>
+        </div>
+      </div>
     </dialog>
+    <div class="app-toast" id="home-toast" role="status" hidden></div>
     <script src="app.js"></script>
   </body>
 </html>

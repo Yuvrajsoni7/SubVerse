@@ -1,9 +1,13 @@
 # SubVerse
 
-SubVerse is a user-managed subscription organizer for tracking plan details, recurring costs, renewal dates, and reminder preferences in one place.
+SubVerse is a user-managed subscription organizer for tracking plan details, recurring costs, renewal dates, and usage estimates.
 
-Users enter and update their own plan information. SubVerse organizes it into spending analytics and upcoming renewal reminders, without depending on provider account imports.
+Users enter and update their own plan information. SubVerse organizes it into spending analytics and upcoming renewal dates.
 
 ## Project status
 
-The frontend opens with an animated pixel-art landing world and a game-themed dashboard. The demo uses fictional in-memory records, optional synthesized sound effects, and session-only changes. Real persistence and reminder delivery are planned later. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the product scope and staged build plan.
+Open [index.html](index.html) to start. Enter SubVerse opens a three chapter animated guide that can be skipped or replayed from How to Operate. The workspace starts empty and supports adding, editing, removing, searching and filtering plans.
+
+Analytics shows monthly and yearly equivalents, category spending, a six month estimate of upcoming charges, plan seats and cost per use when usage is entered. Seats are summed across plans and do not represent unique people. Forecasts assume active recurring plans continue at their entered prices.
+
+Plans and preferences are saved in this browser's local storage. Settings includes a JSON export. Google sign-in, cloud storage and notification delivery remain unconnected. Browser storage can be cleared by the browser or unavailable for some local file configurations. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged build plan.

@@ -21,7 +21,7 @@ Users should be able to add, view, edit, archive, and correct their records. Req
 - A dashboard with estimated monthly and yearly spend, renewal schedule, category breakdowns, and upcoming reminders.
 - A searchable, filterable plan list with useful detail pages and payment history.
 - User-configured renewal and expiry reminders. Email and in-app reminders are the initial channels; SMS can follow after explicit opt-in and provider/cost decisions.
-- Clear indication that the current demo uses fictional sample records and session-only changes.
+- Clear indication of where data is stored and which delivery features are available.
 - Analytics that explain how totals were calculated, especially how quarterly and yearly plans are normalized.
 
 ## Implementation stages
@@ -29,16 +29,16 @@ Users should be able to add, view, edit, archive, and correct their records. Req
 Work one reviewable stage at a time and summarize it before starting the next.
 
 1. **Product foundation** — align the brief and data concepts with user-entered plans. (Complete.)
-2. **Game-themed frontend** — landing page, readable visual system, dashboard, and demo interactions. (Complete for the current demo: user-managed copy, expanded plan entry, recurrence-aware spend totals, category breakdown, and larger text. Persistent storage and real reminders are not part of this stage.)
+2. **Game-themed frontend** — landing page, readable visual system, dashboard, and interactions. The visual theme uses pixel art and animation. The workspace has top navigation and a three chapter guide.
 3. **Plan management** — complete add, edit, detail, archive, status, date validation, and reminder-preference flows.
 4. **Backend and persistence** — define API contracts, authentication, user-scoped records, and durable CRUD storage.
-5. **Analytics** — calculate recurrence-normalized totals and useful category and timeline summaries, while handling currencies deliberately.
+5. **Analytics** — the local workspace calculates recurring totals, category spending, upcoming charge estimates, plan seats and cost per use from entered usage. Add historical reporting when payment events are available.
 6. **Reminder delivery** — build a scheduler, user preferences, delivery logs, timezone-aware timing, retry/error states, and opt-in email notifications; evaluate SMS separately.
 7. **History and polish** — payment/price history, exports, accessibility, privacy controls, account deletion, and release operations.
 
 ## Technical principles
 
-- Frontend data shapes should anticipate the API while the UI uses clearly labeled fictional data.
+- Frontend data shapes should anticipate the API. The workspace starts with user-entered records.
 - Keep plan records separate from payment events and reminder delivery records.
 - Store currency, billing interval, dates, timezone, status, and reminder preference as structured fields.
 - Calculate monthly equivalents as monthly price, quarterly price divided by three, or yearly price divided by twelve. Explain estimates in the interface.
@@ -48,7 +48,7 @@ Work one reviewable stage at a time and summarize it before starting the next.
 
 ## Current frontend milestone
 
-The landing page, animated pixel-art scene, demo dashboard, manual plan entry, category summary, search/filter, and add/remove interactions are implemented. Data and changes remain in browser memory. Reminder channel and timing are captured as preferences only: there is no scheduler, destination verification, persistence, email, or SMS delivery yet. Demo sample values are fictional. Do not enter card credentials or account passwords.
+The landing page, animated guide, top navigation, plan management, renewal dates, analytics and settings are implemented. Plans and settings are saved in browser storage and can be exported. Google sign-in, server storage and notification delivery are not connected. Do not enter card credentials or account passwords.
 
 ## Stage completion standard
 
