@@ -124,7 +124,11 @@
 .dialog-heading{margin:0}.close-action{border:0;background:none;color:#e7c9e3;font-size:25px!important}
 .plan-dialog textarea{min-height:78px;resize:vertical}.plan-dialog label small{color:var(--ws-muted);font-weight:500}
 .dialog-actions{justify-content:flex-end;margin-top:4px}
-.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.portal-launching{overflow:hidden}
+.warp-overlay.is-active{pointer-events:auto}
+.warp-overlay p{font-family:var(--ws-display);font-size:clamp(28px,5vw,48px);letter-spacing:.05em}
+.warp-stars{animation:none}
+.warp-overlay.is-active .warp-stars{animation:warp-stars 1.6s ease-in both}
 @media(max-width:900px){.workspace-bar{flex-wrap:wrap;gap:3px;padding-bottom:6px}.workspace-nav{width:100%}.overview-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){
   .intro-body{grid-template-columns:1fr;padding:18px;gap:17px}.intro-art{max-height:250px;aspect-ratio:1.5}.intro-art svg{max-height:210px}.intro-top,.intro-controls{padding:13px 16px}.intro-copy h2{font-size:36px}.intro-copy p{font-size:15px}
@@ -135,4 +139,4 @@
   .renewal-row{grid-template-columns:40px minmax(0,1fr) auto}.renewal-row .text-action{grid-column:2/-1}
   .form-grid,.list-controls{grid-template-columns:1fr}.setting-row{flex-wrap:wrap}.forecast-column{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){.intro-shell,.intro-art svg,.scene-float,.scene-bars,.scene-stars,.scene-spark,.chapter-enter,.workspace-brand ellipse,.chart-track i,.forecast-track i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.intro-shell,.intro-art svg,.scene-float,.scene-bars,.scene-stars,.scene-spark,.chapter-enter,.workspace-brand ellipse,.chart-track i,.forecast-track i,.warp-overlay *,.warp-overlay:before,.warp-overlay:after{animation:none!important}}

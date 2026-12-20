@@ -1,5 +1,5 @@
 const storageKey = "subverse.workspace.v1";
-const defaults = { plans: [], settings: { currency: "INR", sound: false, reduceMotion: false } };
+const defaults = { plans: [], settings: { currency: "INR", sound: true } };
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const views = ["overview", "plans", "renewals", "analytics", "guide", "settings"];
@@ -22,7 +22,10 @@ function loadState() {
     if (saved && Array.isArray(saved.plans)) {
       state = {
         plans: saved.plans.filter((plan) => plan && typeof plan.id === "string" && typeof plan.name === "string" && Number.isFinite(plan.price) && plan.price >= 0 && ["month", "quarter", "year"].includes(plan.interval) && /^\d{4}-\d{2}-\d{2}$/.test(plan.renewal)),
-        settings: { ...defaults.settings, ...saved.settings },
+        settings: {
+          currency: saved.settings?.currency ?? defaults.settings.currency,
+          sound: typeof saved.settings?.sound === "boolean" ? saved.settings.sound : defaults.settings.sound,
+        },
       };
       if (!["INR", "USD", "EUR", "GBP"].includes(state.settings.currency)) state.settings.currency = "INR";
     }
@@ -143,9 +146,7 @@ function renderAnalytics() {
   $("#usage-list").innerHTML = usage.length ? usage.map((plan) => `<div class="usage-row"><div class="plan-name"><b>${escapeHTML(plan.name)}</b><small>${Number(plan.uses)} estimated uses / month</small></div><strong>${escapeHTML(money(monthly(plan) / plan.uses))} / use</strong></div>`).join("") : empty("Add monthly uses to a plan to calculate cost per use.", false);
 }
 function applySettings() {
-  document.body.classList.toggle("reduce-motion", Boolean(state.settings.reduceMotion));
   $("#setting-sound").checked = Boolean(state.settings.sound);
-  $("#setting-motion").checked = Boolean(state.settings.reduceMotion);
   $("#setting-currency").value = state.settings.currency;
   $("#setting-currency").disabled = state.plans.length > 0;
 }
@@ -216,7 +217,6 @@ for (const selector of ["#close-plan", "#cancel-plan"]) $(selector).addEventList
 $("#plan-search").addEventListener("input", renderPlans);
 $("#plan-filter").addEventListener("change", renderPlans);
 $("#setting-sound").addEventListener("change", (event) => { state.settings.sound = event.target.checked; saveState(); sound(); });
-$("#setting-motion").addEventListener("change", (event) => { state.settings.reduceMotion = event.target.checked; saveState(); applySettings(); });
 $("#setting-currency").addEventListener("change", (event) => {
   if (!state.plans.length) { state.settings.currency = event.target.value; saveState(); render(); }
 });

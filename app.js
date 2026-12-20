@@ -22,6 +22,25 @@ const chapters = [
 ];
 let chapter = 0;
 let destination = "overview";
+let launching = false;
+
+function playInterfaceSound() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("subverse.workspace.v1") || "null");
+    if (saved?.settings?.sound === false) return;
+    globalThis.subverseAudio ??= new (window.AudioContext || window.webkitAudioContext)();
+    const audio = globalThis.subverseAudio;
+    if (audio.state === "suspended") audio.resume();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = 540;
+    gain.gain.setValueAtTime(.035, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .07);
+    oscillator.connect(gain); gain.connect(audio.destination);
+    oscillator.start(); oscillator.stop(audio.currentTime + .08);
+  } catch { /* Sound is optional when browser audio is unavailable. */ }
+}
 
 function showChapter() {
   const current = chapters[chapter];
@@ -44,8 +63,26 @@ function startGuide(view = "overview") {
   intro.showModal();
 }
 function enterWorkspace() {
-  window.location.href = `workspace.html?view=${encodeURIComponent(destination)}`;
+  if (launching) return;
+  launching = true;
+  intro.close();
+  const portal = document.querySelector("#warp-overlay");
+  portal.classList.add("is-active");
+  portal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("portal-launching");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.setTimeout(() => {
+    window.location.href = `workspace.html?view=${encodeURIComponent(destination)}`;
+  }, reduced ? 150 : 1650);
 }
+window.addEventListener("pageshow", () => {
+  if (!launching) return;
+  launching = false;
+  document.body.classList.remove("portal-launching");
+  const portal = document.querySelector("#warp-overlay");
+  portal.classList.remove("is-active");
+  portal.setAttribute("aria-hidden", "true");
+});
 document.querySelector("#enter-world").addEventListener("click", () => startGuide());
 document.querySelectorAll("[data-start]").forEach((button) => button.addEventListener("click", () => startGuide(button.dataset.start)));
 next.addEventListener("click", () => {
@@ -60,6 +97,9 @@ document.querySelector("#google-signin").addEventListener("click", () => {
   toast.hidden = false;
   window.clearTimeout(toast.hideTimer);
   toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 3500);
+});
+document.addEventListener("click", (event) => {
+  if (event.target.closest("button")) playInterfaceSound();
 });
 
 const canvas = document.querySelector("#star-canvas");
