@@ -91,12 +91,28 @@ next.addEventListener("click", () => {
 });
 back.addEventListener("click", () => { if (chapter > 0) { chapter -= 1; showChapter(); } });
 skip.addEventListener("click", enterWorkspace);
-document.querySelector("#google-signin").addEventListener("click", () => {
+function homeNotice(message) {
   const toast = document.querySelector("#home-toast");
-  toast.textContent = "Google sign-in is planned. Your workspace currently saves on this device.";
+  toast.textContent = message;
   toast.hidden = false;
   window.clearTimeout(toast.hideTimer);
-  toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 3500);
+  toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 5000);
+}
+const googleButton = document.querySelector("#google-signin");
+let homeSession = null;
+window.SubverseCloud.session().then((session) => {
+  homeSession = session;
+  if (session) {
+    googleButton.querySelector("span").textContent = "Open your workspace";
+    googleButton.querySelector(".google-soon")?.remove();
+  }
+}).catch(() => {});
+googleButton.addEventListener("click", async () => {
+  if (homeSession) { location.href = "workspace.html"; return; }
+  googleButton.disabled = true;
+  try { await window.SubverseCloud.signIn(); }
+  catch (error) { homeNotice(error.message || "Could not start Google sign-in."); }
+  finally { googleButton.disabled = false; }
 });
 document.addEventListener("click", (event) => {
   if (event.target.closest("button,a,select")) playInterfaceSound();

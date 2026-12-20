@@ -1,4 +1,5 @@
-const storageKey = "subverse.workspace.v1";
+const guestKey = "subverse.workspace.v1";
+let storageKey = guestKey;
 const defaults = { plans: [], settings: { currency: "INR", sound: true } };
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -8,6 +9,42 @@ let editingId = null;
 let currentView = "overview";
 let audio;
 let toastTimer;
+let cloudUser = null;
+let cloudRevision = null;
+let cloudBlocked = false;
+let cloudQueue = Promise.resolve();
+let saveSequence = 0;
+let pending = false;
+
+function cloudStatus(message, action, disabled = false) {
+  $("#cloud-status").textContent = message;
+  $("#cloud-action").textContent = action;
+  $("#cloud-action").disabled = disabled;
+}
+function cloudFailure() {
+  cloudBlocked = true;
+  cloudStatus("Cloud sync paused. Export a copy before retrying if you have unsynced changes.", "Retry sync");
+  notice("Cloud sync paused. Check Settings.");
+}
+function queueCloudSave() {
+  if (!cloudUser || cloudBlocked) return;
+  const snapshot = structuredClone(state);
+  const sequence = ++saveSequence;
+  pending = true;
+  try { localStorage.setItem(storageKey + ".pending", "1"); } catch {}
+  cloudStatus("Saving to your account…", "Sign out");
+  cloudQueue = cloudQueue.then(async () => {
+    if (cloudBlocked) return;
+    try {
+      cloudRevision = await window.SubverseCloud.save(cloudUser.id, snapshot, cloudRevision);
+      if (sequence === saveSequence) {
+        pending = false;
+        try { localStorage.removeItem(storageKey + ".pending"); } catch {}
+        cloudStatus("Synced with your Google account.", "Sign out");
+      }
+    } catch { cloudFailure(); }
+  });
+}
 
 function notice(message) {
   const element = $("#workspace-toast");
@@ -41,6 +78,11 @@ function showStorageNotice() {
 function saveState() {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); }
   catch { showStorageNotice(); }
+  if (cloudUser && cloudBlocked) {
+    pending = true;
+    try { localStorage.setItem(storageKey + ".pending", "1"); } catch {}
+  }
+  queueCloudSave();
 }
 function sound() {
   if (!state.settings.sound) return;
@@ -230,7 +272,72 @@ $("#export-data").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
-window.addEventListener("storage", (event) => { if (event.key === storageKey) { loadState(); render(); } });
-loadState();
-render();
-showView(location.hash.slice(1) || new URLSearchParams(location.search).get("view") || "overview");
+window.addEventListener("storage", (event) => {
+  if (!cloudUser && event.key === storageKey) { loadState(); render(); }
+});
+$("#cloud-action").addEventListener("click", async () => {
+  if (cloudBlocked && cloudUser) {
+    if (!confirm("Retrying reloads your workspace. Export a copy first if you have unsynced changes. Continue?")) return;
+    location.reload();
+    return;
+  }
+  try {
+    if (!cloudUser) { await window.SubverseCloud.signIn(); return; }
+    await cloudQueue;
+    if (pending && !confirm("Some changes have not synced. Export a copy before signing out. Continue?")) return;
+    await window.SubverseCloud.signOut();
+    if (!pending) {
+      try { localStorage.removeItem(storageKey); } catch {}
+    }
+    location.href = "index.html";
+  } catch (error) { notice(error.message || "Account action failed."); }
+});
+
+async function initializeWorkspace() {
+  const main = $(".workspace-main");
+  main.inert = true;
+  try {
+    const session = await window.SubverseCloud.session();
+    cloudUser = session?.user || null;
+    if (!cloudUser) {
+      cloudStatus("Guest mode · saved on this device.", "Sign in with Google");
+    } else {
+      storageKey = guestKey + ".user." + cloudUser.id;
+      try {
+        pending = localStorage.getItem(storageKey + ".pending") === "1";
+        const remote = await window.SubverseCloud.load(cloudUser.id);
+        cloudRevision = remote?.revision ?? null;
+        if (pending) {
+          const useLocal = confirm("This device has unsynced changes. Use the local copy? Choose Cancel to keep the cloud copy.");
+          if (!useLocal) {
+            if (remote?.state && Array.isArray(remote.state.plans)) localStorage.setItem(storageKey, JSON.stringify(remote.state));
+            else localStorage.removeItem(storageKey);
+            localStorage.removeItem(storageKey + ".pending");
+            pending = false;
+          }
+        } else if (remote) {
+          if (!remote.state || !Array.isArray(remote.state.plans)) throw new Error("Invalid cloud workspace.");
+          localStorage.setItem(storageKey, JSON.stringify(remote.state));
+        } else {
+          localStorage.removeItem(storageKey);
+          const guest = localStorage.getItem(guestKey);
+          if (guest && confirm("Import the plans and preferences saved on this device into your Google account?")) {
+            localStorage.setItem(storageKey, guest);
+            pending = true;
+          }
+        }
+        cloudStatus("Signed in · " + (cloudUser.email || "Google account"), "Sign out");
+      } catch {
+        cloudFailure();
+      }
+    }
+  } catch {
+    cloudStatus("Cloud services unavailable. Guest mode is available.", "Sign in with Google", !window.SubverseCloud.available);
+  }
+  loadState();
+  render();
+  showView(location.hash.slice(1) || new URLSearchParams(location.search).get("view") || "overview");
+  main.inert = false;
+  if (cloudUser && pending && !cloudBlocked) queueCloudSave();
+}
+initializeWorkspace();
