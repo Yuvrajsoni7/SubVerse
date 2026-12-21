@@ -1,23 +1,92 @@
 # SubVerse
 
-SubVerse is a user-managed subscription organizer for tracking plan details, recurring costs, renewal dates, and usage estimates.
+**A cosmic workspace for managing subscriptions.**
 
-Users enter and update their own plan information. SubVerse organizes it into spending analytics and upcoming renewal dates.
+Track recurring plans, understand spending, and stay ahead of renewals in a pixel-inspired interface. SubVerse keeps the user in control of the plans and usage estimates they enter.
 
-## Project status
+**[Open SubVerse](https://subverseofficial.vercel.app/)** · [Project setup](#local-development) · [Email setup](REMINDERS_SETUP.md)
 
-Open [index.html](index.html) for guest mode. Enter SubVerse opens a four chapter animated guide that can be skipped or replayed from How to Operate. Google sign-in from the homepage also opens the guide before the portal transition. The workspace starts empty and supports adding, editing, removing, searching and filtering plans.
+## Features
 
-Analytics shows monthly and yearly equivalents, category spending, a six month estimate of upcoming charges, plan seats and cost per use when usage is entered. Seats are summed across plans and do not represent unique people. Forecasts assume active recurring plans continue at their entered prices.
+| Area | What you can do |
+| --- | --- |
+| Plan management | Add, edit, search, filter, and remove plans with prices, billing cycles, renewal dates, status, seats, and notes. |
+| Spending analytics | View monthly and yearly equivalents, category breakdowns, a six-month billing estimate, and cost per use. |
+| Renewal calendar | Review upcoming billing dates and create custom date reminders. |
+| Email reminders | Opt in to renewal and custom-date emails, choose a lead time and time zone, and manage preferences in Settings. |
+| Google sign-in | Sync a workspace across devices with Supabase Auth and private, user-scoped storage. |
+| Guided experience | Explore a four-chapter animated guide, a portal transition, cosmic cursor effects, and optional interface sounds. |
+| Workspace export | Download plans and preferences as JSON from Settings. |
 
-## Google sign-in and cloud sync
+Analytics are estimates based on user-entered data. SubVerse does not connect to subscription providers or make payments. Seat totals represent plan seats and can include the same person more than once.
 
-1. In the SubVerse Supabase project, open **SQL Editor → New query**. Paste the contents of [supabase/workspaces.sql](supabase/workspaces.sql) and run it. This creates the workspace table and policies restricting each signed-in user to their own row.
-2. Enable Google in **Authentication → Sign In / Providers** with the Google OAuth client ID and secret. Keep the secret in Supabase.
-3. In **Authentication → URL Configuration**, add the exact app callback URL to **Redirect URLs**. For local testing at port 3000, add `http://localhost:3000/workspace.html`. Set the Site URL to `http://localhost:3000` for local testing, then update it to the deployed URL for production. Add the deployed `/workspace.html` URL to the redirect list too.
-4. Serve the project over HTTP. With Node.js installed, run `npx http-server . -p 3000` from the project folder and open `http://localhost:3000`. Google sign-in requires localhost or HTTPS.
-5. Select **Continue with Google**. In Settings, check the cloud account status. Sign out there when finished.
+## How it works
 
-Guest data stays in browser storage. On first sign-in, if the account has no cloud workspace, SubVerse offers to import the local guest copy. Existing cloud workspaces take priority. Sync conflicts pause syncing and prompt for a choice when the page is reloaded. Export a JSON copy in Settings before resolving a conflict.
+- **Frontend** — Static HTML, CSS, and JavaScript serve the landing page and workspace on Vercel.
+- **Authentication and storage** — Supabase handles Google OAuth and stores each signed-in user's workspace. Row Level Security restricts access to the owner. Guests can use browser storage.
+- **Email delivery** — A Supabase Edge Function checks opted-in workspaces on an hourly Cron schedule and sends due reminders through Resend. Delivery records help prevent duplicate sends.
 
-The browser uses the Supabase publishable key in [cloud.js](cloud.js). Never add a secret or service-role key to frontend files. The Supabase JavaScript library loads from jsDelivr, so cloud features require an internet connection. Email reminders require the separate setup in [REMINDERS_SETUP.md](REMINDERS_SETUP.md). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged build plan.
+The email worker and scheduler must be configured in Supabase. A test sender can deliver only to the Resend account email. Sending to other recipients requires a verified sender domain.
+
+## Local development
+
+Requirements
+
+- Node.js 20 or later for the local HTTP server and Supabase CLI.
+- A Supabase project and Google OAuth configuration to test sign-in and cloud sync.
+
+Clone and serve the static site
+
+```powershell
+git clone https://github.com/Yuvrajsoni7/SubVerse.git
+Set-Location SubVerse
+npx http-server . -p 3000
+```
+
+Open `http://localhost:3000` in your browser. Guest mode works without signing in. Use the HTTP address for OAuth testing.
+
+## Supabase configuration
+
+1. Run [supabase/workspaces.sql](supabase/workspaces.sql) in the SQL Editor of your Supabase project.
+2. Enable Google under **Authentication → Sign In / Providers**. In the Google OAuth web client, set the authorized redirect URI to your Supabase project's `/auth/v1/callback` URL.
+3. Under **Authentication → URL Configuration**, set the Site URL to your deployment address and allow the exact workspace URL. For local testing, also allow `http://localhost:3000/workspace.html`.
+4. Set the project URL and publishable key in [cloud.js](cloud.js) if you are using a different Supabase project. Update the project references in the Supabase configuration and scheduling SQL as well.
+
+For the hosted SubVerse deployment, the site and workspace URLs are
+
+```text
+https://subverseofficial.vercel.app
+https://subverseofficial.vercel.app/workspace.html
+```
+
+See [REMINDERS_SETUP.md](REMINDERS_SETUP.md) for the delivery table, private secrets, worker deployment, scheduling, and testing steps.
+
+## Deployment
+
+Import the GitHub repository into Vercel using the **Other** framework preset. The project is static and needs no build command. Set the production branch to `main` and use the repository root as the project directory.
+
+Database changes, Edge Function deployment, and Cron configuration are managed separately in Supabase. A Vercel deployment alone does not enable email delivery.
+
+## Repository guide
+
+```text
+index.html                     Landing page and animated guide
+workspace.html                 Workspace views and settings
+app.js / workspace.js           Page behavior and workspace logic
+guide.js                       Shared guide and portal transitions
+cloud.js                       Supabase client and authentication
+styles.css / workspace.css      Interface styles
+effects.css / effects.js        Visual effects and cursor trail
+supabase/                      SQL, configuration, and email worker
+```
+
+## Security and privacy
+
+- The frontend uses a Supabase publishable key. Keep service-role keys, Resend API keys, OAuth client secrets, and scheduler secrets out of Git and browser code.
+- Workspace access is enforced by Supabase Row Level Security. Email delivery uses the signed-in account's confirmed email and requires explicit opt-in.
+- Avoid entering passwords, card numbers, or other sensitive credentials into plan notes.
+
+## Further reading
+
+- [Reminder setup](REMINDERS_SETUP.md)
+- [Product and build plan](PROJECT_PLAN.md)

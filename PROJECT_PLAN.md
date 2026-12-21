@@ -46,9 +46,11 @@ Work one reviewable stage at a time and summarize it before starting the next.
 - Minimize personal data. A payment method label is optional metadata; do not store card credentials or provider passwords.
 - Keep the pixel-art game personality in illustration, animation, sound, and accents while using large, high-contrast text for product information.
 
-## Current frontend milestone
+## Current implementation
 
-The landing page, animated guide, top navigation, plan management, renewal dates, analytics and settings are implemented. Plans and settings are saved in browser storage and can be exported. Google sign-in, server storage and notification delivery are not connected. Do not enter card credentials or account passwords.
+The landing page, four-chapter animated guide, top navigation, plan management, renewal dates, analytics, and settings are implemented. Guest workspaces use browser storage. Google sign-in and private workspace sync use Supabase. Opt-in email reminders use a scheduled Edge Function and Resend. See [REMINDERS_SETUP.md](REMINDERS_SETUP.md) for deployment requirements.
+
+Workspace exports contain user-entered data. Do not enter card credentials or account passwords.
 
 ## Stage completion standard
 
