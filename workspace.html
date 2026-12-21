@@ -139,6 +139,29 @@
     <div class="app-toast" id="workspace-toast" role="status" hidden></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="cloud.js"></script>
+    <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
+      <div class="intro-shell">
+        <div class="intro-top"><span class="intro-brand">✦ &nbsp; SUBVERSE GUIDE</span><button class="intro-skip" type="button" id="intro-skip">Skip guide →</button></div>
+        <div class="intro-body">
+          <div class="intro-art" id="intro-art" aria-hidden="true"></div>
+          <div class="intro-copy" aria-live="polite">
+            <div class="intro-chapter" id="intro-chapter"></div>
+            <h2 id="intro-title"></h2>
+            <p id="intro-description"></p>
+          </div>
+        </div>
+        <div class="intro-controls">
+          <div class="intro-dots" id="intro-dots" aria-label="Guide progress"></div>
+          <div class="intro-actions"><button class="secondary-action" id="intro-back" type="button">Back</button><button class="primary-action" id="intro-next" type="button">Next chapter →</button></div>
+        </div>
+      </div>
+    </dialog>
+    <div class="warp-overlay" id="warp-overlay" aria-hidden="true" role="status">
+      <div class="warp-stars" aria-hidden="true"></div>
+      <div class="warp-portal" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></div>
+      <p>ENTERING YOUR SUBVERSE</p><span>GETTING YOUR PLANS IN ORBIT</span>
+    </div>
+    <script src="guide.js"></script>
     <script src="workspace.js"></script>
     <script src="effects.js"></script>
   </body>

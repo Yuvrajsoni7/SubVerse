@@ -357,12 +357,24 @@ $("#cloud-action").addEventListener("click", async () => {
 
 async function initializeWorkspace() {
   const main = $(".workspace-main");
+  let showGuideAfterLogin = false;
+  let markReady;
+  const ready = new Promise((resolve) => { markReady = resolve; });
   main.inert = true;
   try {
     const session = await window.SubverseCloud.session();
     if (window.SubverseCloud.takeGuideReturn()) {
-      location.replace(session ? "index.html?guide=1" : "index.html?signin=failed");
-      return;
+      if (!session) {
+        location.replace("index.html?signin=failed");
+        return;
+      }
+      showGuideAfterLogin = true;
+      // Keep the authenticated workspace on this page throughout the guide.
+      history.replaceState(null, "", "workspace.html?view=overview");
+      window.SubverseGuide.start("overview", async () => {
+        await ready;
+        main.inert = false;
+      });
     }
     cloudUser = session?.user || null;
     if (!cloudUser) {
@@ -407,7 +419,8 @@ async function initializeWorkspace() {
   loadState();
   render();
   showView(location.hash.slice(1) || new URLSearchParams(location.search).get("view") || "overview");
-  main.inert = false;
+  markReady();
+  if (!showGuideAfterLogin) main.inert = false;
   if (cloudUser && pending && !cloudBlocked) queueCloudSave();
 }
 initializeWorkspace();
