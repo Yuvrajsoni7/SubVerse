@@ -360,6 +360,10 @@ async function initializeWorkspace() {
   main.inert = true;
   try {
     const session = await window.SubverseCloud.session();
+    if (window.SubverseCloud.takeGuideReturn()) {
+      location.replace(session ? "index.html?guide=1" : "index.html?signin=failed");
+      return;
+    }
     cloudUser = session?.user || null;
     if (!cloudUser) {
       cloudStatus("Guest mode · saved on this device.", "Sign in with Google");
@@ -394,6 +398,10 @@ async function initializeWorkspace() {
       }
     }
   } catch {
+    if (window.SubverseCloud.takeGuideReturn()) {
+      location.replace("index.html?signin=failed");
+      return;
+    }
     cloudStatus("Cloud services unavailable. Guest mode is available.", "Sign in with Google", !window.SubverseCloud.available);
   }
   loadState();

@@ -6,7 +6,7 @@ Users enter and update their own plan information. SubVerse organizes it into sp
 
 ## Project status
 
-Open [index.html](index.html) for guest mode. Enter SubVerse opens a three chapter animated guide that can be skipped or replayed from How to Operate. The workspace starts empty and supports adding, editing, removing, searching and filtering plans.
+Open [index.html](index.html) for guest mode. Enter SubVerse opens a four chapter animated guide that can be skipped or replayed from How to Operate. Google sign-in from the homepage also opens the guide before the portal transition. The workspace starts empty and supports adding, editing, removing, searching and filtering plans.
 
 Analytics shows monthly and yearly equivalents, category spending, a six month estimate of upcoming charges, plan seats and cost per use when usage is entered. Seats are summed across plans and do not represent unique people. Forecasts assume active recurring plans continue at their entered prices.
 

@@ -19,6 +19,11 @@ const chapters = [
     description: "Open Renewal Dates to see upcoming payments. Edit a plan whenever its date or details change.",
     scene: `<g class="scene-float"><rect x="32" y="26" width="121" height="90" rx="5" fill="#30213e" stroke="#f2a3d8" stroke-width="3"/><rect x="32" y="26" width="121" height="22" fill="#a96fa5"/><path d="M53 19v16M132 19v16" stroke="#ffd1ef" stroke-width="5"/><g fill="#b892cd"><rect x="48" y="59" width="13" height="13"/><rect x="74" y="59" width="13" height="13"/><rect x="100" y="59" width="13" height="13"/><rect x="126" y="59" width="13" height="13"/><rect x="48" y="84" width="13" height="13"/><rect x="74" y="84" width="13" height="13"/><rect x="126" y="84" width="13" height="13"/></g><rect class="scene-spark" x="100" y="84" width="13" height="13" fill="#ffcb9e"/></g>`,
   },
+  {
+    title: "Set up email reminders",
+    description: "Enable Email reminders in Settings and choose how early to hear about renewals. Add a custom date in Renewal Dates for an extra email.",
+    scene: `<g class="scene-float"><path d="M27 53 92 17 158 53v57H27Z" fill="#664371" stroke="#db9ce7" stroke-width="3"/><rect x="43" y="25" width="99" height="65" rx="3" fill="#392545" stroke="#ffd1eb" stroke-width="3"/><path d="M55 39h53M55 50h73M55 61h43" stroke="#dca9dd" stroke-width="4"/><path d="M27 53 92 91 158 53v57H27Z" fill="#9e67a4" stroke="#f5b5df" stroke-width="3"/><path d="m28 109 48-28m81 28-48-28" stroke="#d899d4" stroke-width="3"/><rect x="84" y="83" width="17" height="16" fill="#ffc6a3"/></g><g class="scene-spark" fill="#ffd7b0"><path d="M149 13h3V8h3v5h5v3h-5v5h-3v-5h-3z"/><rect x="19" y="35" width="4" height="4"/></g>`,
+  },
 ];
 let chapter = 0;
 let destination = "overview";
@@ -98,6 +103,10 @@ function homeNotice(message) {
   window.clearTimeout(toast.hideTimer);
   toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 5000);
 }
+if (new URLSearchParams(location.search).get("signin") === "failed") {
+  homeNotice("Google sign-in was cancelled or could not finish. Please try again.");
+  history.replaceState(null, "", location.pathname);
+}
 const googleButton = document.querySelector("#google-signin");
 let homeSession = null;
 window.SubverseCloud.session().then((session) => {
@@ -108,9 +117,9 @@ window.SubverseCloud.session().then((session) => {
   }
 }).catch(() => {});
 googleButton.addEventListener("click", async () => {
-  if (homeSession) { location.href = "workspace.html"; return; }
+  if (homeSession) { startGuide(); return; }
   googleButton.disabled = true;
-  try { await window.SubverseCloud.signIn(); }
+  try { await window.SubverseCloud.signIn({ guide: true }); }
   catch (error) { homeNotice(error.message || "Could not start Google sign-in."); }
   finally { googleButton.disabled = false; }
 });

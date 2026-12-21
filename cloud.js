@@ -2,6 +2,16 @@
 (() => {
   const url = "https://esrmozvewpuyniprsigg.supabase.co";
   const key = "sb_publishable_UYI04QX1Uz9g5pRxcMyGLw_Pc87hlFd";
+  const query = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const oauthReturn = query.has("code") || query.has("error") || fragment.has("error");
+  const guideKey = "subverse.oauth-guide";
+  function setGuideIntent(value) {
+    try {
+      if (value) sessionStorage.setItem(guideKey, "1");
+      else sessionStorage.removeItem(guideKey);
+    } catch { /* Sign-in can continue when session storage is unavailable. */ }
+  }
   let client;
   try {
     client = window.supabase?.createClient(url, key, {
@@ -25,12 +35,26 @@
       if (error) throw error;
       return data.session;
     },
-    async signIn() {
+    takeGuideReturn() {
+      if (!oauthReturn) return false;
+      let wanted = false;
+      try { wanted = sessionStorage.getItem(guideKey) === "1"; } catch { wanted = true; }
+      setGuideIntent(false);
+      return wanted;
+    },
+    async signIn({ guide = false } = {}) {
       const redirectTo = new URL("workspace.html", webOrigin()).href;
-      const { error } = await requireClient().auth.signInWithOAuth({
-        provider: "google", options: { redirectTo }
-      });
-      if (error) throw error;
+      const auth = requireClient().auth;
+      setGuideIntent(guide);
+      try {
+        const { error } = await auth.signInWithOAuth({
+          provider: "google", options: { redirectTo }
+        });
+        if (error) throw error;
+      } catch (error) {
+        setGuideIntent(false);
+        throw error;
+      }
     },
     async signOut() {
       const { error } = await requireClient().auth.signOut();

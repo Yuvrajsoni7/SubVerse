@@ -29,7 +29,7 @@ Users should be able to add, view, edit, archive, and correct their records. Req
 Work one reviewable stage at a time and summarize it before starting the next.
 
 1. **Product foundation** — align the brief and data concepts with user-entered plans. (Complete.)
-2. **Game-themed frontend** — landing page, readable visual system, dashboard, and interactions. The visual theme uses pixel art and animation. The workspace has top navigation and a three chapter guide.
+2. **Game-themed frontend** — landing page, readable visual system, dashboard, and interactions. The visual theme uses pixel art and animation. The workspace has top navigation and a four chapter guide.
 3. **Plan management** — complete add, edit, detail, archive, status, date validation, and reminder-preference flows.
 4. **Backend and persistence** — define API contracts, authentication, user-scoped records, and durable CRUD storage.
 5. **Analytics** — the local workspace calculates recurring totals, category spending, upcoming charge estimates, plan seats and cost per use from entered usage. Add historical reporting when payment events are available.
