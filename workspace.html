@@ -53,9 +53,15 @@
           <button class="primary-action" type="button" data-add>＋ Add a plan</button>
         </div>
         <div class="summary-grid">
-          <article class="summary-tile"><span>Estimated monthly spend</span><strong id="overview-monthly"></strong><small>Billing cycles averaged monthly</small></article>
-          <article class="summary-tile"><span>Estimated yearly spend</span><strong id="overview-yearly"></strong><small>At current plan prices</small></article>
-          <article class="summary-tile"><span>Renewals in 7 days</span><strong id="overview-due"></strong><button class="text-action" type="button" data-view="renewals">View dates →</button></article>
+          <article class="summary-tile overview-stat stat-month"><span>Estimated monthly spend</span><strong id="overview-monthly"></strong><small>Billing cycles averaged monthly</small>
+            <svg class="stat-art" viewBox="0 0 64 64" aria-hidden="true"><g class="stat-orbit"><ellipse cx="32" cy="32" rx="29" ry="12" fill="none" stroke="#f39ed7" stroke-width="1.5" transform="rotate(-28 32 32)"/><circle cx="9" cy="40" r="3" fill="#ffd2ee"/></g><g class="stat-core"><circle cx="32" cy="32" r="16" fill="#713c68" stroke="#ffb7e4" stroke-width="2"/><path d="M25 25h14m-14 5h14m-10-5q12 7-2 13l10 5" fill="none" stroke="#ffe0f3" stroke-width="2" stroke-linecap="round"/></g></svg>
+          </article>
+          <article class="summary-tile overview-stat stat-year"><span>Estimated yearly spend</span><strong id="overview-yearly"></strong><small>At current plan prices</small>
+            <svg class="stat-art" viewBox="0 0 64 64" aria-hidden="true"><g class="stat-core"><rect x="13" y="15" width="38" height="37" rx="6" fill="#4e3872" stroke="#c8a6ff" stroke-width="2"/><path d="M14 26h36M22 11v9m20-9v9" stroke="#e3caff" stroke-width="3" stroke-linecap="round"/><path d="M22 43v-6m9 6V31m9 12V28" stroke="#f3b2e5" stroke-width="4" stroke-linecap="round"/></g><path class="stat-twinkle" d="M54 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e8c3ff"/></svg>
+          </article>
+          <article class="summary-tile overview-stat stat-date"><span>Renewals in 7 days</span><strong id="overview-due"></strong><button class="text-action" type="button" data-view="renewals">View dates →</button>
+            <svg class="stat-art" viewBox="0 0 64 64" aria-hidden="true"><g class="stat-core"><path d="M18 38q4-5 4-15a10 10 0 0 1 20 0q0 10 4 15l3 4H15z" fill="#784d53" stroke="#ffc3a4" stroke-width="2"/><path d="M27 46q5 9 10 0" fill="#ffc3a4"/></g><path class="stat-twinkle" d="M50 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd4b2"/></svg>
+          </article>
         </div>
         <div class="overview-grid">
           <article class="workspace-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PLANS</p><h2>Recent plans</h2></div><button class="text-action" type="button" data-view="plans">All plans →</button></div><div id="overview-plans"></div></article>

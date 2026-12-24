@@ -152,6 +152,15 @@ function empty(message, action = true) {
   return `<div class="empty-message"><span aria-hidden="true">✦</span><p>${escapeHTML(message)}</p>${action ? '<button class="secondary-action" type="button" data-add>＋ Add a plan</button>' : ""}</div>`;
 }
 function planRows(plans, compact = false) {
+  if (!plans.length && compact) return `<div class="empty-message overview-empty">
+    <svg class="empty-orbit-art" viewBox="0 0 160 86" aria-hidden="true">
+      <ellipse cx="80" cy="44" rx="65" ry="22" transform="rotate(-15 80 44)" fill="none" stroke="#936da8" stroke-dasharray="4 4"/>
+      <g class="empty-art-card"><rect x="48" y="24" width="56" height="36" rx="6" fill="#51345d" stroke="#aa79b3"/><rect x="55" y="18" width="56" height="36" rx="6" fill="#694268" stroke="#f3a4db" stroke-width="1.5"/><path d="M64 29h13m-13 7h30m-30 6h22" stroke="#f5c3e7" stroke-width="2" stroke-linecap="round"/></g>
+      <path class="empty-art-spark" d="M124 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffc2e8"/>
+      <circle class="empty-art-dot" cx="24" cy="51" r="3" fill="#e9a3f5"/>
+    </svg>
+    <p>No plans here yet. Add one to start tracking.</p><button class="secondary-action" type="button" data-add>＋ Add a plan</button>
+  </div>`;
   if (!plans.length) return empty("No plans here yet. Add one to start tracking.", true);
   return plans.map((plan) => `<div class="plan-row">
     <span class="plan-avatar" aria-hidden="true">${escapeHTML(plan.name.slice(0, 1).toUpperCase())}</span>
