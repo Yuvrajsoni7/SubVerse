@@ -122,3 +122,26 @@ body.portal-launching .workspace-atmosphere *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   .mission-section .mission-card::before,.mission-art *, .section-footnote .footnote-star,.section-footnote .footnote-orbit::after{animation:none!important}
 }
+
+/* Workspace navigation occupies its own row and never needs sideways scrolling. */
+.workspace-header .workspace-bar{display:flex;flex-wrap:nowrap;padding:8px clamp(16px,4vw,56px);min-height:54px}
+.workspace-nav-bar{border-top:1px solid #65496b66;background:linear-gradient(90deg,#25172f,#21172d 60%,#291a34)}
+.workspace-nav-bar .workspace-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:1480px;margin:auto;padding:8px clamp(16px,4vw,56px);overflow:visible}
+.workspace-nav-bar .workspace-nav button{position:relative;isolation:isolate;display:flex;justify-content:center;align-items:center;gap:8px;min-width:0;min-height:43px;padding:8px 6px;white-space:normal;text-align:center;border-radius:10px;transition:background .22s,border-color .22s,color .22s,box-shadow .22s,transform .22s;overflow:hidden}
+.workspace-nav-bar .workspace-nav button span{display:inline-block;flex:none;transition:transform .25s,color .25s;line-height:1}
+.workspace-nav-bar .workspace-nav button::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#f6a6e129 50%,transparent 70%);transform:translateX(-110%);transition:transform .55s ease}
+.workspace-nav-bar .workspace-nav button:hover::after,.workspace-nav-bar .workspace-nav button:focus-visible::after{transform:translateX(110%)}
+.workspace-nav-bar .workspace-nav button:hover span,.workspace-nav-bar .workspace-nav button:focus-visible span{transform:translateY(-2px) rotate(-8deg);color:#ffd1ef}
+.workspace-nav-bar .workspace-nav button.active{background:linear-gradient(135deg,#49304e,#352440);border-color:#98658e;box-shadow:inset 0 -2px #f5a4dc,0 3px 14px #da72bc25}
+.workspace-nav-bar .workspace-nav button.active span{animation:nav-icon-breathe 3s ease-in-out infinite;color:#ffc3e9}
+@keyframes nav-icon-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:900px){.workspace-nav-bar .workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+  .workspace-header{position:relative;top:auto}
+  .workspace-nav-bar .workspace-nav{padding:6px 12px;gap:4px}
+  .workspace-nav-bar .workspace-nav button{font-size:12px;min-height:39px;gap:4px;padding:6px 3px}
+}
+@media(max-width:360px){.workspace-nav-bar .workspace-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){
+  .workspace-nav-bar .workspace-nav button,.workspace-nav-bar .workspace-nav button span,.workspace-nav-bar .workspace-nav button::after{animation:none!important;transition:none!important}
+}
