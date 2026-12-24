@@ -145,3 +145,38 @@ body.portal-launching .workspace-atmosphere *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   .workspace-nav-bar .workspace-nav button,.workspace-nav-bar .workspace-nav button span,.workspace-nav-bar .workspace-nav button::after{animation:none!important;transition:none!important}
 }
+
+/* Compact plan editor */
+.plan-dialog{width:min(780px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:radial-gradient(ellipse at 100% 0,#63356555,transparent 45%),linear-gradient(145deg,#2b1d39,#21172f);border-color:#95678e;scrollbar-width:thin;scrollbar-color:#98688f #251932}
+.plan-dialog form{gap:15px;padding:clamp(16px,3vw,26px)}
+.plan-dialog .dialog-heading{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;margin:0;padding-bottom:13px;border-bottom:1px solid #79547766}
+.plan-dialog .dialog-heading h2{margin:2px 0 0;font-size:clamp(28px,4vw,36px)}
+.plan-heading-art{position:relative;display:grid;place-items:center;flex:none;width:45px;height:45px;border:1px solid #b87ca777;border-radius:13px;background:radial-gradient(circle,#a852954f,#3b2548);overflow:hidden}
+.plan-heading-art span{color:#ffd1ef;font-size:25px;filter:drop-shadow(0 0 7px #f195d9);animation:plan-star 3s ease-in-out infinite}
+.plan-heading-art i{position:absolute;width:40px;height:17px;border:1px solid #ef9bd5;border-radius:50%;transform:rotate(-25deg);animation:plan-orbit 7s linear infinite}
+.plan-dialog .close-action{margin-left:auto;width:36px;height:36px;border:1px solid #79547c;border-radius:10px;display:grid;place-items:center;line-height:1;transition:background .2s,transform .2s}
+.plan-dialog .close-action:hover{background:#4a2e50;transform:rotate(8deg)}
+.plan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px}
+.plan-dialog label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:#f0dcee}
+.plan-dialog input,.plan-dialog select,.plan-dialog textarea{min-height:42px!important;padding:8px 10px!important;border-radius:9px!important;font-size:14px!important;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+.plan-dialog input:focus,.plan-dialog select:focus,.plan-dialog textarea:focus{border-color:#f2a3dc;box-shadow:0 0 0 3px #f2a3dc24;outline:none}
+.plan-more{border:1px solid #6d4c70;border-radius:11px;background:#20152d88;padding:0 12px}
+.plan-more summary{display:flex;align-items:center;gap:8px;min-height:39px;cursor:pointer;color:#f4d8ef;font:700 13px var(--ws-body);list-style:none}
+.plan-more summary::-webkit-details-marker{display:none}
+.plan-more summary span{color:#f5a5df;font-size:19px}
+.plan-more summary small{color:#c5a9cb;font-size:11px;font-weight:500}
+.plan-more summary::after{content:"+";margin-left:auto;color:#f5a5df;font-size:19px}
+.plan-more[open] summary::after{content:"−"}
+.plan-more[open] summary{margin-bottom:10px}
+.plan-more .plan-fields{padding-bottom:12px;animation:plan-details-in .25s ease both}
+.plan-notes{grid-column:1/-1}
+.plan-dialog textarea{min-height:54px;resize:vertical}
+.plan-dialog .dialog-actions{position:sticky;bottom:-1px;z-index:2;margin:0;padding:9px 0 0;background:#251a32;border-top:1px solid #79547766}
+.plan-dialog .primary-action{box-shadow:0 3px 0 #754575;transition:transform .2s,box-shadow .2s}
+.plan-dialog .primary-action:hover{transform:translateY(-2px);box-shadow:0 5px 15px #e68bcb44}
+@keyframes plan-star{50%{transform:scale(1.13);opacity:.8}}
+@keyframes plan-orbit{to{transform:rotate(335deg)}}
+@keyframes plan-details-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.plan-dialog form{gap:11px}.plan-dialog .dialog-heading{padding-bottom:9px}.plan-dialog label{font-size:12px}.plan-dialog input,.plan-dialog select{min-height:40px!important}}
+@media(max-width:350px){.plan-fields{grid-template-columns:1fr}.plan-more summary small{display:none}}
+@media(prefers-reduced-motion:reduce){.plan-heading-art *, .plan-more .plan-fields{animation:none!important}.plan-dialog *{transition:none!important}}

@@ -246,15 +246,23 @@ function openPlan(id = null) {
   editingId = id;
   const form = $("#plan-form");
   form.reset();
+  const more = form.querySelector(".plan-more");
+  more.open = false;
   const plan = state.plans.find((item) => item.id === id);
   $("#plan-dialog-title").textContent = plan ? "Edit plan" : "Add a plan";
   if (plan) {
     for (const key of ["name", "tier", "price", "interval", "category", "renewal", "status", "autoRenew", "seats", "uses", "notes"]) {
       form.elements[key].value = plan[key] ?? "";
     }
+    more.open = plan.status !== "active" || plan.autoRenew !== "unknown" ||
+      Number(plan.seats) !== 1 || plan.uses != null || Boolean(plan.notes);
   } else form.elements.renewal.value = localDate(addMonths(today(), 1));
   $("#plan-dialog").showModal();
 }
+$("#plan-form").addEventListener("invalid", (event) => {
+  const details = event.target.closest(".plan-more");
+  if (details) details.open = true;
+}, true);
 document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) {
