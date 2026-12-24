@@ -95,3 +95,30 @@ body.portal-launching .workspace-atmosphere *{animation-play-state:paused}
   .workspace-atmosphere,.atmosphere-cloud,.atmosphere-stars,.orbit-planet,.orbit-sparkles,.orbit-moon,.analytics-link .pixel-chart i,.workspace-view:not([hidden]) .summary-tile,.workspace-view:not([hidden]) .workspace-panel{animation:none!important;transition:none!important}
   .summary-tile:hover,.workspace-panel:hover{transform:none}
 }
+
+/* Small illustrations stay below the copy and never cover the link. */
+.mission-section .mission-card{display:flex;flex-direction:column;isolation:isolate;min-height:300px}
+.mission-section .mission-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#f2afe515 49%,transparent 63%);transform:translateX(-110%);animation:mission-sheen 9s ease-in-out infinite}
+.mission-section .card-spend::before{animation-delay:-3s}
+.mission-section .card-choose::before{animation-delay:-6s}
+.mission-section .mission-art{display:block;width:120px;height:48px;align-self:flex-end;margin-top:auto;padding-top:5px;overflow:visible;pointer-events:none}
+.mission-section .feature-link{align-self:flex-start;position:relative;z-index:1}
+.mission-section .mini-sprite{transition:box-shadow .25s,transform .25s}
+.mission-section .mission-card:hover .mini-sprite,.mission-section .mission-card:focus-within .mini-sprite{transform:rotate(-8deg);box-shadow:0 0 17px #efa0dc55}
+.mission-art .art-front,.mission-art .art-back,.mission-art .art-calendar{transform-box:fill-box;transform-origin:center;animation:mission-float 4s ease-in-out infinite}
+.mission-art .art-back{animation-delay:-2s}
+.mission-art .art-calendar{animation-duration:4.8s}
+.mission-art .art-spark,.mission-art .date-ping{transform-box:fill-box;transform-origin:center;animation:mission-spark 2.8s ease-in-out infinite}
+.mission-art .art-bar{transform-box:fill-box;transform-origin:center bottom;animation:mission-bar 3.2s ease-in-out infinite}
+.mission-art .bar-two{animation-delay:-.5s}.mission-art .bar-three{animation-delay:-1s}.mission-art .bar-four{animation-delay:-1.5s}
+.section-footnote .footnote-star{display:inline-block;animation:mission-spark 3s ease-in-out infinite}
+.section-footnote .footnote-orbit::after{animation:footnote-glow 3s ease-in-out infinite}
+@keyframes mission-sheen{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+@keyframes mission-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes mission-spark{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes mission-bar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.76)}}
+@keyframes footnote-glow{50%{box-shadow:0 0 15px #ff9cdc;opacity:.6}}
+@media(max-width:650px){.mission-section .mission-card{min-height:235px}.mission-section .mission-art{width:100px;height:40px}}
+@media(prefers-reduced-motion:reduce){
+  .mission-section .mission-card::before,.mission-art *, .section-footnote .footnote-star,.section-footnote .footnote-orbit::after{animation:none!important}
+}
