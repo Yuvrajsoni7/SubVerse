@@ -45,6 +45,16 @@ npx http-server . -p 3000
 
 Open `http://localhost:3000` in your browser. Guest mode works without signing in. Use the HTTP address for OAuth testing.
 
+## Verification
+
+Run the dependency-free asset and reminder-date tests from the repository root.
+
+```powershell
+node --test tests/*.test.mjs
+```
+
+These checks cover local asset references, time zones, month-end renewals, opt-in preferences, and custom dates. Google OAuth, cloud sync, and email delivery require a configured Supabase project and an end-to-end service test.
+
 ## Supabase configuration
 
 1. Run [supabase/workspaces.sql](supabase/workspaces.sql) in the SQL Editor of your Supabase project.
