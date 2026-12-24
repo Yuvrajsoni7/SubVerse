@@ -1,4 +1,29 @@
 /* Pointer and atmosphere are decorative and never intercept clicks. */
+.planet-satellites{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+.satellite-track{transform-box:view-box;transform-origin:0 0;animation:satellite-orbit 17s linear infinite}
+.satellite-slow{animation-duration:27s;animation-direction:reverse}
+.planet-flare{transform-box:fill-box;transform-origin:center;animation:planet-flare 4.5s ease-in-out infinite}
+@keyframes satellite-orbit{to{transform:rotate(360deg)}}
+@keyframes planet-flare{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+.hero-copy .hero-eyebrow,.hero-copy .hero-description,.hero-copy .hero-actions,.hero-copy .google-signin,.hero-copy .hero-note{animation:hero-detail-in .65s cubic-bezier(.16,1,.3,1) both}
+.hero-copy .hero-eyebrow{animation-delay:.08s}
+.hero-copy .hero-description{animation-delay:.18s}
+.hero-copy .hero-actions{animation-delay:.24s}
+.hero-copy .google-signin{animation-delay:.3s}
+.hero-copy .hero-note{animation-delay:.36s}
+@keyframes hero-detail-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.hero-universe .planet-ring{animation:none}
+.hero-universe .float-note{transition:border-color .25s,box-shadow .25s}
+.hero-universe .float-note:hover{border-color:#f7b3e7a0;box-shadow:0 12px 30px #d36cb633}
+.hero-universe .note-icon{animation:note-icon-pulse 3.5s ease-in-out infinite}
+.hero-universe .note-bottom .note-icon{animation-delay:-1.7s}
+@keyframes note-icon-pulse{0%,100%{scale:1}50%{scale:1.08}}
+.hero-copy .start-button .button-arrow{transition:translate .22s ease}
+.hero-copy .start-button:hover .button-arrow,.hero-copy .start-button:focus-visible .button-arrow{translate:3px -3px}
+@media(prefers-reduced-motion:reduce){
+  .satellite-track,.planet-flare,.hero-copy .hero-eyebrow,.hero-copy .hero-description,.hero-copy .hero-actions,.hero-copy .google-signin,.hero-copy .hero-note,.hero-universe .note-icon{animation:none!important}
+  .hero-copy .start-button .button-arrow,.hero-universe .float-note{transition:none}
+}
 .landing-header{isolation:isolate;overflow:hidden}
 .landing-header::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent 10%,#f6a7df 45%,#c29bff 55%,transparent 85%);opacity:.7;transform:translateX(-100%);animation:header-sweep 8s ease-in-out infinite;pointer-events:none}
 .header-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 50%,#a6498c24,transparent 24%),radial-gradient(ellipse at 94% 20%,#a349a72b,transparent 30%)}
